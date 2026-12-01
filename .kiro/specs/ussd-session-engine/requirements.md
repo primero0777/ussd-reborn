@@ -125,7 +125,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 #### Acceptance Criteria
 
 1. WHEN `text` is `"0"`, THE Router SHALL return a CON response prompting the user to enter a free-text request, written in French.
-2. WHEN `text` matches `"0*<anything>"` where `<anything>` is any non-empty string, THE Router SHALL return an END response with the French message `Service IA bientôt disponible.`.
+2. WHEN `text` matches `"0*<anything>"` where `<anything>` is any non-empty string, THE Router SHALL return an END response with the French message `Service IA disponible prochainement.`.
 3. THE AI stub handler SHALL be implemented in `packages/ussd-core/src/menus/ai-stub.ts`.
 
 ### Requirement 10: Mock data isolation
@@ -163,3 +163,4 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 5. FOR ALL strings `text`, calling `handleUssd({ text })` twice SHALL return structurally equal responses (determinism property).
 6. THE property tests SHALL use `fc.string()` with no restrictions as the first arbitrary for `text`, covering empty strings, strings with only `"*"` characters, long strings, and non-ASCII Unicode.
 7. THE property tests SHALL ALSO use a structured arbitrary that builds `text` by joining 0 to 6 segments with `"*"`, where each segment is drawn from a pool of realistic values: menu digits `"0"`–`"4"`, valid 8-digit Togolese numbers, invalid phone numbers (wrong length, letters), valid amounts (positive integers), invalid amounts (zero, negative, non-numeric, leading zeros), amounts exceeding the mock balance, confirmation replies `"1"` and `"2"`, and random strings. All five correctness properties (12.1–12.5) SHALL be verified against both the unrestricted `fc.string()` arbitrary and the structured arbitrary in the same test suite.
+8. FOR ALL strings `text`, THE Handler SHALL return a `UssdResponse` where every character in `body` belongs to the GSM 03.38 Basic Character Set or its extension table (GSM character-set property). Permitted characters include: ASCII printable characters (space through `~`), and the following accented/special characters from GSM 03.38: `é è à ù ì ò É Ç`. Forbidden characters include: `ê ô â î û ë ï ç` (lowercase c-cedilla), Unicode arrows (`→ ← ⇒`), narrow no-break space (U+202F), typographic quotes (`" " ' '`), and emoji.

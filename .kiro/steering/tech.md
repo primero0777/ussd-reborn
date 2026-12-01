@@ -42,7 +42,7 @@ type UssdResponse = {
 - `"0"` — selected AI mode stub, prompt for free text
 - `"0*bonjour"` — AI mode stub reply
 
-Option `0` at the root is the AI mode stub (`*369*0#`). It prompts for free text and responds `END Service IA bientôt disponible.` until implemented.
+Option `0` at the root is the AI mode stub (`*369*0#`). It prompts for free text and responds `END Service IA disponible prochainement.` until implemented.
 
 `handleUssd` **never throws**. It wraps all internal logic in try/catch and returns `END Erreur technique. Réessayez.` on any unexpected error. Only the internal `respond()` helper throws (at the boundary where a response would exceed 182 chars), and that throw is caught by `handleUssd`.
 

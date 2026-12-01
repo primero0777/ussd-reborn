@@ -87,7 +87,7 @@ Only `text` is passed to `handleUssd`. The service code is **not** included in `
 - `"2*70123456*5000*1"` — confirmed, `END` success
 - `"2*70123456*5000*2"` — cancelled, `END` cancellation message
 - `"0"` — selected AI mode stub (`*369*0#`), prompt for free text
-- `"0*besoin aide"` — AI stub reply: `END Service IA bientôt disponible.`
+- `"0*besoin aide"` — AI stub reply: `END Service IA disponible prochainement.`
 
 ### Response format
 ```ts
@@ -126,7 +126,7 @@ Entrez un numéro togolais (8 chiffres):
 Option `0` at the root menu is reserved for the AI agent feature. In `router.ts`, when `text` starts with `"0"`:
 
 - `"0"` → `CON Entrez votre demande:`
-- `"0*<anything>"` → `END Service IA bientôt disponible.`
+- `"0*<anything>"` → `END Service IA disponible prochainement.`
 
 This stub is in `menus/ai-stub.ts`.
 

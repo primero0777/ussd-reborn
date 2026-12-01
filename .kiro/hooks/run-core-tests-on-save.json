@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "run-core-tests-on-save",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "pnpm --filter ./packages/ussd-core test"
+      },
+      "description": "When any .ts file in packages/ussd-core/src or packages/ussd-core/tests is saved, run \"pnpm --filter ussd-core test\" and report failing properties with the counterexample fast-check found.",
+      "matcher": "packages[\\\\/]ussd-core[\\\\/](src|tests)[\\\\/].*\\.ts$",
+      "enabled": true
+    }
+  ]
+}

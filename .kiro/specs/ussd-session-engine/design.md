@@ -11,6 +11,8 @@ The design follows a classic dispatcher pattern:
 3. Each menu handler uses `respond()` to construct a validated response.
 4. `respond()` is the single enforcement point for the 182-character length invariant; it throws if violated, and that throw is caught by `handleUssd`.
 
+**GSM 7-bit character rule**: All user-visible body strings MUST use only characters from the GSM 03.38 Basic Character Set or its extension table. Permitted accented/special characters from the GSM 03.38 Basic Character Set include: `é è à ù ì ò É Ç`. Forbidden characters — not in the GSM 03.38 set — include: `ê ô â î û ë ï ç` (lowercase c-cedilla), Unicode arrows (`→`, `←`, `⇒`), narrow no-break space (U+202F), typographic quotes (`"`, `"`, `'`, `'`), and emoji. Using a forbidden character can cause the gateway to fragment the message or display garbage on the handset.
+
 All mock data is static in-memory objects in `src/data/`; the handlers import from there directly.
 
 ## Architecture
@@ -44,6 +46,7 @@ sequenceDiagram
 graph TD
     index["index.ts<br/>(public export surface)"]
     router["router.ts"]
+    respond["respond.ts"]
     balance["menus/balance.ts"]
     transfer["menus/transfer.ts"]
     bus["menus/bus.ts"]
@@ -53,18 +56,27 @@ graph TD
     accounts["data/accounts.ts"]
     busdata["data/bus-schedules.ts"]
     pharmdata["data/pharmacies.ts"]
+    format["format.ts"]
 
     index --> router
     index --> types
+    router --> respond
     router --> balance
     router --> transfer
     router --> bus
     router --> pharmacy
     router --> aistub
+    balance --> respond
     balance --> accounts
+    transfer --> respond
     transfer --> accounts
+    transfer --> format
+    bus --> respond
     bus --> busdata
+    pharmacy --> respond
     pharmacy --> pharmdata
+    aistub --> respond
+    balance --> format
 ```
 
 ## Components and Interfaces
@@ -104,6 +116,45 @@ export function handleUssd(req: UssdRequest): UssdResponse {
 ```
 
 **Responsibility**: the only guarantee surface for the no-throw contract (Req 1.4, 1.5, 2.4).
+
+### `respond.ts`
+
+Houses the `respond()` helper and the `RespondFn` type. Extracted here to avoid circular imports: `router.ts` and all menu handlers import from `respond.ts`; nothing in `respond.ts` imports from `router.ts` or any handler.
+
+```ts
+import type { UssdResponse } from './types';
+
+export type RespondFn = (type: 'CON' | 'END', body: string) => UssdResponse;
+
+export function respond(type: 'CON' | 'END', body: string): UssdResponse {
+  const full = `${type} ${body}`;
+  if (full.length > 182) throw new Error(`USSD response exceeds 182 chars: ${full.length}`);
+  return { type, body };
+}
+```
+
+### `format.ts`
+
+Pure formatting utilities. No imports from other modules in `ussd-core`. Must not use `Intl.NumberFormat` or any locale-sensitive API.
+
+```ts
+/**
+ * Formats an integer amount as a French-style FCFA string.
+ * Uses ASCII space (U+0020) as thousands separator — GSM 7-bit safe.
+ * Does NOT use Intl.NumberFormat (no browser/Node locale dependency).
+ *
+ * formatFcfa(25000)  → "25 000 FCFA"
+ * formatFcfa(1000)   → "1 000 FCFA"
+ * formatFcfa(500)    → "500 FCFA"
+ * formatFcfa(0)      → "0 FCFA"
+ */
+export function formatFcfa(amount: number): string {
+  const intStr = Math.trunc(amount).toString();
+  // Insert ASCII space every 3 digits from the right
+  const withSeparators = intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${withSeparators} FCFA`;
+}
+```
 
 ### `router.ts`
 
@@ -147,7 +198,7 @@ export function router(text: string): UssdResponse {
 }
 ```
 
-The `respond` helper is passed into each handler so handlers never build response strings manually. This keeps the 182-char enforcement centralised.
+The `respond` helper is imported from `./respond` and passed into each handler so handlers never build response strings manually. This keeps the 182-char enforcement centralised.
 
 ### `menus/balance.ts` (option 1)
 
@@ -158,7 +209,7 @@ export function balance(
   _segments: string[],
   respond: RespondFn,
 ): UssdResponse {
-  return respond('END', `Votre solde: ${MOCK_ACCOUNT.balance} FCFA.`);
+  return respond('END', `Votre solde: ${formatFcfa(MOCK_ACCOUNT.balance)}.`);
 }
 ```
 
@@ -178,12 +229,14 @@ Re-validation at step 4 is deliberate: the function is stateless, so it re-deriv
 Canonical French messages:
 - Recipient prompt: `Entrez le numéro du destinataire (8 chiffres):`
 - Amount prompt: `Entrez le montant en FCFA:`
-- Confirmation prompt: `Envoyer {amt} FCFA à {num}?\n1. Confirmer\n2. Annuler`
+- Confirmation prompt: `Envoyer ${formatFcfa(amt)} a {num}?\n1. Confirmer\n2. Annuler`
 - Invalid number: `Numéro invalide. Transfert annulé.`
 - Invalid amount: `Montant invalide. Transfert annulé.`
 - Insufficient balance: `Solde insuffisant. Transfert annulé.`
-- Success: `Transfert confirmé. {amt} FCFA → {num}.`
+- Success: `Transfert confirmé. ${formatFcfa(amt)} vers {num}.`
 - Cancelled: `Transfert annulé.`
+
+Note: `amt` in `transfer.ts` is the string from `segments[2]`; convert with `Number(segments[2])` before passing to `formatFcfa`.
 
 The phrase `"Transfert confirmé"` appears **only** in the success branch (Req 6.9, 6.10, 12.4).
 
@@ -206,7 +259,7 @@ The phrase `"Transfert confirmé"` appears **only** in the success branch (Req 6
 | `segments.length` | Action |
 |---|---|
 | 1 | CON: `Entrez votre demande:` |
-| 2 | END: `Service IA bientôt disponible.` |
+| 2 | END: `Service IA disponible prochainement.` |
 
 ## Data Models
 
@@ -280,7 +333,7 @@ Passed into every handler so they never call `respond` from a different module.
 type RespondFn = (type: 'CON' | 'END', body: string) => UssdResponse;
 ```
 
-Defined and exported from `router.ts`; handlers import only this type, not the implementation.
+Defined and exported from `respond.ts`; imported by `router.ts` and all menu handlers.
 
 ## Correctness Properties
 
@@ -315,6 +368,12 @@ Defined and exported from `router.ts`; handlers import only this type, not the i
 *For any* string `text`, calling `handleUssd({ text })` twice in succession SHALL return structurally equal `UssdResponse` objects — same `type` and same `body`.
 
 **Validates: Requirements 1.3, 12.5**
+
+### Property 6: GSM character-set compliance
+
+*For any* string `text`, `handleUssd({ text })` SHALL return a `UssdResponse` where every character in `body` belongs to the GSM 03.38 Basic Character Set or its extension table. Specifically, `body` SHALL NOT contain: `ê`, `ô`, `â`, `î`, `û`, `ë`, `ï`, `ç` (lowercase), Unicode arrows, narrow no-break space (U+202F), typographic quotes, or emoji.
+
+**Validates: Requirements 12.8**
 
 ## Error Handling
 
@@ -361,7 +420,7 @@ Each handler is responsible for keeping its `body` strings short enough that `${
 
 ### Property-based tests (`tests/property.test.ts`)
 
-Two arbitraries verify all five correctness properties. Each property test runs a minimum of 100 iterations (fast-check default: 100).
+Three arbitraries verify all five correctness properties. Each property test runs a minimum of 100 iterations (fast-check default: 100).
 
 **Arbitrary 1 — unrestricted**:
 ```ts
@@ -385,12 +444,45 @@ const realisticText = fc.array(
 ).map(segs => segs.join('*'));
 ```
 
+**Arbitrary 3 — transfer flow**:
+```ts
+const validNum  = fc.stringMatching(/^\d{8}$/);
+const invalidNum = fc.oneof(
+  fc.stringMatching(/^\d{1,7}$/),          // too short
+  fc.stringMatching(/^\d{9,}$/),           // too long
+  fc.string().filter(s => !/^\d{8}$/.test(s)), // non-digit or wrong length
+);
+const validAmt  = fc.integer({ min: 1, max: MOCK_ACCOUNT.balance }).map(String);
+const overAmt   = fc.integer({ min: MOCK_ACCOUNT.balance + 1, max: 999_999 }).map(String);
+const invalidAmt = fc.constantFrom('0', '-1', '00', 'abc', '');
+const reply     = fc.oneof(fc.constant('1'), fc.constant('2'), fc.string());
+
+// Full 4-segment tuple — represents a complete transfer attempt
+const transferTuple = fc.tuple(
+  fc.constant('2'),
+  fc.oneof(validNum, invalidNum),
+  fc.oneof(validAmt, overAmt, invalidAmt),
+  reply,
+);
+
+// Prefixes: 1 to 4 segments (covers all steps of the flow)
+const transferFlow = fc.oneof(
+  fc.constant('2'),                                        // 1 segment
+  fc.tuple(fc.constant('2'), fc.oneof(validNum, invalidNum))
+    .map(segs => segs.join('*')),                          // 2 segments
+  fc.tuple(fc.constant('2'), fc.oneof(validNum, invalidNum), fc.oneof(validAmt, overAmt, invalidAmt))
+    .map(segs => segs.join('*')),                          // 3 segments
+  transferTuple.map(segs => segs.join('*')),               // 4 segments
+);
+```
+
 Both arbitraries run the same five assertions in a single parameterised loop:
 
 ```ts
 for (const [label, arb] of [
   ['unrestricted', anyText],
   ['structured',   realisticText],
+  ['transferFlow', transferFlow],
 ] as const) {
   test(`all five properties hold — ${label} arbitrary`, () => {
     fc.assert(fc.property(arb, (text) => {
@@ -422,10 +514,35 @@ for (const [label, arb] of [
       // Property 5 — determinism
       // Feature: ussd-session-engine, Property 5: determinism
       expect(handleUssd({ text })).toEqual(r);
+
+      // Property 6 — GSM character-set compliance
+      const FORBIDDEN_PATTERN = /[êôâîûëïç]|[\u2192\u2190\u21D2]|\u202F|[\u201C\u201D\u2018\u2019]/u;
+      expect(r.body).not.toMatch(FORBIDDEN_PATTERN);
     }));
   });
 }
 ```
+
+**Positive-case test** (separate from the five-property loop, verifies the forward direction of Property 4):
+
+```ts
+test('transfer success appears when and only when all four parts are valid and reply is "1"', () => {
+  fc.assert(
+    fc.property(
+      validNum,
+      fc.integer({ min: 1, max: MOCK_ACCOUNT.balance }).map(String),
+      (num, amt) => {
+        const text = `2*${num}*${amt}*1`;
+        const r = handleUssd({ text });
+        expect(r.type).toBe('END');
+        expect(r.body).toContain('Transfert confirmé');
+      },
+    ),
+  );
+});
+```
+
+This positive-case test proves that a valid transfer with reply `"1"` always produces "Transfert confirmé". The five-property loop only tests the negative direction — that "Transfert confirmé" implies validity.
 
 ### Unit tests
 
@@ -434,10 +551,10 @@ Unit tests focus on specific examples, edge cases, and error conditions that pro
 | File | Covers |
 |---|---|
 | `tests/balance.test.ts` | Req 5: happy path (`"1"`), segment guard on `"1*x"` |
-| `tests/transfer.test.ts` | Req 6: all 10 acceptance criteria — entry, valid/invalid number, valid/invalid amount, over-balance, confirmation, cancellation, re-validation at step 4 |
+| `tests/transfer.test.ts` | Req 6: all 10 acceptance criteria — entry, valid/invalid number, valid/invalid amount, over-balance, confirmation, cancellation, re-validation at step 4; positive-case transfer success also covered by the `transferFlow` arbitrary and positive-case `fc.property` in `property.test.ts` |
 | `tests/bus.test.ts` | Req 7: route listing, valid route selection, unknown route |
 | `tests/pharmacy.test.ts` | Req 8: city listing, valid city, unknown city |
-| `tests/property.test.ts` | Req 12: both arbitraries, all five properties |
+| `tests/property.test.ts` | Req 12: all three arbitraries (`anyText`, `realisticText`, `transferFlow`), all five properties, plus the positive-case transfer success test |
 
 A `router.test.ts` (or section within balance/transfer tests) covers:
 - Empty text → main menu (Req 3.1, 3.2)

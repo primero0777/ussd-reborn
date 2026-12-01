@@ -17,7 +17,7 @@ The user sees a phosphor-green LCD inside a rendered feature phone. They dial **
 All data is **mock**. No real financial transactions, no real pharmacy database.
 
 ## AI mode stub (`*369*0#`)
-Selecting `0` from the root menu enters the AI mode stub. The user is prompted for a free-text French request; the stub responds `END Service IA indisponible.` until the AI agent feature is implemented. The entry point is reserved but does not block the core menus.
+Selecting `0` from the root menu enters the AI mode stub. The user is prompted for a free-text French request; the stub responds `END Service IA bientôt disponible.` until the AI agent feature is implemented. The entry point is reserved but does not block the core menus.
 
 ## Protocol rules (non-negotiable)
 - Every response is **≤ 182 characters** (prefix included).

@@ -59,7 +59,17 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 2. WHEN `text` is `""`, THE Router SHALL return a CON response (session continues).
 3. WHEN `text` does not begin with one of `"0"`, `"1"`, `"2"`, `"3"`, `"4"`, THE Router SHALL return an END response with a French error message.
 
-### Requirement 4: Balance inquiry (option 1)
+### Requirement 4: Segment count guard
+
+**User Story:** As a gateway integration, I want any `text` string with more segments than a flow expects to terminate the session cleanly, so that segment-position corruption never reaches menu logic.
+
+#### Acceptance Criteria
+
+1. WHEN `text` has exactly 1 segment that is `"1"` (balance) and there are additional segments after it (e.g. `"1*5"`), THE Router SHALL return an END response with the French message `"Choix invalide."`.
+2. WHEN `text` has more segments than the maximum depth of the selected flow, THE Router SHALL return an END response with the French message `"Choix invalide."`. Maximum depths: option `1` = 1 segment, option `2` = 4 segments, option `3` = 2 segments, option `4` = 2 segments, option `0` = 2 segments.
+3. THE Router SHALL apply the segment count guard before dispatching to any flow handler.
+
+### Requirement 5: Balance inquiry (option 1)
 
 **User Story:** As a user, I want to check my account balance by selecting option 1, so that I know how much FCFA I have available.
 
@@ -69,7 +79,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 2. THE balance response SHALL be written entirely in French.
 3. THE balance figure SHALL come from the static mock data in `packages/ussd-core/src/data/accounts.ts`.
 
-### Requirement 5: Money transfer flow (option 2)
+### Requirement 6: Money transfer flow (option 2)
 
 **User Story:** As a user, I want to send money to another Togolese number by selecting option 2, so that I can complete a mock transfer with explicit confirmation.
 
@@ -77,15 +87,16 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 
 1. WHEN `text` is `"2"`, THE Router SHALL return a CON response prompting the user for a recipient phone number, written in French.
 2. WHEN `text` matches `"2*<number>"` and `<number>` is a valid Togolese number (exactly 8 digits), THE Router SHALL return a CON response prompting the user for an amount in FCFA, written in French.
-3. WHEN `text` matches `"2*<number>"` and `<number>` does not match `/^\d{8}$/`, THE Router SHALL return a CON response with a French error message and re-prompt for a valid number.
-4. WHEN `text` matches `"2*<number>*<amount>"` and `<number>` is valid and `<amount>` is a positive integer within the mock account balance, THE Router SHALL return a CON response showing the transfer details and asking the user to confirm with `1` or cancel with `2`, written in French.
-5. WHEN `text` matches `"2*<number>*<amount>"` and the requested `<amount>` exceeds the mock account balance, THE Router SHALL return an END response with a French insufficient-balance message.
-6. WHEN `text` matches `"2*<number>*<amount>*1"` and `<number>` is valid and `<amount>` is within balance, THE Router SHALL return an END response with a French success message containing the amount in FCFA and the recipient number.
-7. WHEN `text` matches `"2*<number>*<amount>*<reply>"` and `<reply>` is anything other than `"1"`, THE Router SHALL return an END response with a French cancellation message.
-8. THE transfer success END response SHALL contain the word `confirmé`.
-9. THE Handler SHALL return a transfer success response ONLY WHEN segment 0 of `text` is `"2"` and the last segment of `text` is `"1"` and all intermediate segments represent a valid number and a valid amount within balance.
+3. WHEN `text` matches `"2*<number>"` and `<number>` does not match `/^\d{8}$/`, THE Router SHALL return an END response with the French message `"Numéro invalide. Transfert annulé."`.
+4. WHEN `text` matches `"2*<number>*<amount>"` and `<number>` is valid and `<amount>` does not match `/^[1-9]\d*$/` (i.e. not a positive integer with no leading zeros), THE Router SHALL return an END response with the French message `"Montant invalide. Transfert annulé."`.
+5. WHEN `text` matches `"2*<number>*<amount>"` and `<number>` is valid and `<amount>` matches `/^[1-9]\d*$/` and the numeric value of `<amount>` exceeds the mock account balance, THE Router SHALL return an END response with a French insufficient-balance message.
+6. WHEN `text` matches `"2*<number>*<amount>"` and `<number>` is valid and `<amount>` is a positive integer within the mock account balance, THE Router SHALL return a CON response showing the transfer details and asking the user to confirm with `1` or cancel with `2`, written in French.
+7. WHEN `text` matches `"2*<number>*<amount>*1"` and `<number>` is valid and `<amount>` is within balance, THE Router SHALL return an END response with a French success message containing the amount in FCFA and the recipient number.
+8. WHEN `text` matches `"2*<number>*<amount>*<reply>"` and `<reply>` is anything other than `"1"`, THE Router SHALL return an END response with a French cancellation message.
+9. THE transfer success END response body SHALL contain the exact phrase `"Transfert confirmé"`. No other response body produced by `handleUssd` SHALL contain this phrase.
+10. THE Handler SHALL return a transfer success response ONLY WHEN segment 0 of `text` is `"2"` and the last segment of `text` is `"1"` and all intermediate segments represent a valid number and a valid amount within balance and the response body contains the exact phrase `"Transfert confirmé"`.
 
-### Requirement 6: Bus schedule lookup (option 3)
+### Requirement 7: Bus schedule lookup (option 3)
 
 **User Story:** As a user, I want to look up bus departure times between Togolese cities by selecting option 3, so that I can plan my journey.
 
@@ -96,7 +107,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 3. WHEN `text` matches `"3*<route>"` and `<route>` does not correspond to a valid route, THE Router SHALL return an END response with a French error message.
 4. THE bus schedule data SHALL come from the static mock data in `packages/ussd-core/src/data/bus-schedules.ts`.
 
-### Requirement 7: On-duty pharmacy lookup (option 4)
+### Requirement 8: On-duty pharmacy lookup (option 4)
 
 **User Story:** As a user, I want to find pharmacies currently on duty in my city by selecting option 4, so that I can get medicine after hours.
 
@@ -107,7 +118,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 3. WHEN `text` matches `"4*<city>"` and `<city>` does not correspond to a valid city, THE Router SHALL return an END response with a French error message.
 4. THE pharmacy data SHALL come from the static mock data in `packages/ussd-core/src/data/pharmacies.ts`.
 
-### Requirement 8: AI assistant stub (option 0)
+### Requirement 9: AI assistant stub (option 0)
 
 **User Story:** As a product owner, I want option 0 to be reserved for a future AI agent, so that the entry point exists in the menu without blocking other features.
 
@@ -117,7 +128,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 2. WHEN `text` matches `"0*<anything>"` where `<anything>` is any non-empty string, THE Router SHALL return an END response with the French message `Service IA bientôt disponible.`.
 3. THE AI stub handler SHALL be implemented in `packages/ussd-core/src/menus/ai-stub.ts`.
 
-### Requirement 9: Mock data isolation
+### Requirement 10: Mock data isolation
 
 **User Story:** As a developer, I want all mock data to live exclusively in `packages/ussd-core/src/data/`, so that it can be updated in one place without touching routing logic.
 
@@ -129,7 +140,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 4. THE Core SHALL perform no network requests and no file system reads at runtime.
 5. THE Core SHALL import no browser globals (`window`, `document`) and no HTTP client libraries.
 
-### Requirement 10: Shared type definitions
+### Requirement 11: Shared type definitions
 
 **User Story:** As a developer consuming `ussd-core` from both the API layer and the frontend, I want canonical type definitions in one file, so that I never duplicate or diverge the type contracts.
 
@@ -139,7 +150,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 2. THE Core SHALL export `UssdRequest`, `UssdResponse`, and `handleUssd` from `packages/ussd-core/src/index.ts`.
 3. THE Core SHALL NOT duplicate these type definitions in any other file within the monorepo.
 
-### Requirement 11: Property-based correctness
+### Requirement 12: Property-based correctness
 
 **User Story:** As a CI pipeline, I want fast-check properties to hold for every possible `text` string, so that correctness is verified against arbitrary inputs, not just authored examples.
 
@@ -148,6 +159,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 1. FOR ALL strings `text`, THE Handler SHALL return a `UssdResponse` where `type` is `"CON"` or `"END"` (type validity property).
 2. FOR ALL strings `text`, THE Handler SHALL return a `UssdResponse` where `` `${type} ${body}`.length <= 182 `` (length invariant property).
 3. FOR ALL strings `text`, THE Handler SHALL complete without throwing (no-throw property).
-4. FOR ALL strings `text`, IF THE Handler returns `{ type: 'END', body }` where `body` contains `confirmé`, THEN `text.split('*')[0]` SHALL be `"2"` and the last segment of `text.split('*')` SHALL be `"1"` (transfer-safety property).
+4. FOR ALL strings `text`, IF THE Handler returns `{ type: 'END', body }` where `body` contains the exact phrase `"Transfert confirmé"`, THEN ALL of the following SHALL hold: (a) `text.split('*')` has exactly 4 elements; (b) `text.split('*')[0]` is `"2"`; (c) `text.split('*')[1]` matches `/^\d{8}$/`; (d) `text.split('*')[2]` matches `/^[1-9]\d*$/` and its numeric value is less than or equal to the mock account balance; (e) `text.split('*')[3]` is `"1"` (strengthened transfer-safety property).
 5. FOR ALL strings `text`, calling `handleUssd({ text })` twice SHALL return structurally equal responses (determinism property).
-6. THE property tests SHALL use `fc.string()` with no restrictions as the arbitrary for `text`, covering empty strings, strings with only `*` characters, long strings, and non-ASCII Unicode.
+6. THE property tests SHALL use `fc.string()` with no restrictions as the first arbitrary for `text`, covering empty strings, strings with only `"*"` characters, long strings, and non-ASCII Unicode.
+7. THE property tests SHALL ALSO use a structured arbitrary that builds `text` by joining 0 to 6 segments with `"*"`, where each segment is drawn from a pool of realistic values: menu digits `"0"`–`"4"`, valid 8-digit Togolese numbers, invalid phone numbers (wrong length, letters), valid amounts (positive integers), invalid amounts (zero, negative, non-numeric, leading zeros), amounts exceeding the mock balance, confirmation replies `"1"` and `"2"`, and random strings. All five correctness properties (12.1–12.5) SHALL be verified against both the unrestricted `fc.string()` arbitrary and the structured arbitrary in the same test suite.

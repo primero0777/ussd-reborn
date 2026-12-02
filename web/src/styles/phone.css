@@ -1,6 +1,7 @@
 /* USSD Reborn - phone simulator styles (plain CSS, one stylesheet).
    Only two animations are allowed: the cursor blink and the boot glitch.
-   No shadows, no gradients. */
+   No shadows or gradients, except the LCD phosphor glow and static scanlines.
+   All animations are disabled under prefers-reduced-motion. */
 
 :root {
   --color-body: #0f0f0f;
@@ -23,6 +24,7 @@
   --lcd-input-lines: 1;
   --lcd-line-height: 1.4em;
   --lcd-font-size: 18px;
+  --lcd-glow: 0 0 2px rgba(57, 255, 20, 0.55), 0 0 6px rgba(57, 255, 20, 0.25);
 }
 
 html,
@@ -124,6 +126,24 @@ body {
   font-size: var(--lcd-font-size);
   line-height: var(--lcd-line-height);
   white-space: pre;
+  /* Allowed exception 1: light phosphor glow on LCD text. */
+  text-shadow: var(--lcd-glow);
+  position: relative;
+}
+
+/* Allowed exception 2: static CRT scanlines over the screen. Never animated. */
+.lcd-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.22) 0,
+    rgba(0, 0, 0, 0.22) 1px,
+    transparent 1px,
+    transparent 3px
+  );
 }
 
 .lcd-screen__status {
@@ -280,35 +300,45 @@ body {
   text-align: center;
 }
 
-.boot-screen__text {
-  display: inline-block;
-  animation: boot-glitch 0.4s steps(2, end) infinite;
+/* Boot step 1 (first 500 ms): dead screen, dim and static. */
+.boot-screen__no-signal {
+  opacity: 0.45;
+  text-shadow: none;
 }
 
-@keyframes boot-glitch {
-  0% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  20% {
-    opacity: 0.4;
-    transform: translateX(-2px);
-  }
-  40% {
-    opacity: 1;
-    transform: translateX(2px);
-  }
-  60% {
-    opacity: 0.2;
-    transform: translateX(0);
-  }
-  80% {
-    opacity: 1;
-    transform: translateX(1px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+/* Boot step 2: an old screen powering back on. Irregular flicker and two brief
+   horizontal jolts, then the text settles. Runs once (1.6 s), inside the 2 s
+   left before the boot ends. */
+.boot-screen__text {
+  display: inline-block;
+  animation: boot-power-on 1.6s linear 1 both;
+}
+
+@keyframes boot-power-on {
+  0% { opacity: 0; transform: translateX(0); }
+  4% { opacity: 0.9; }
+  7% { opacity: 0.1; }
+  10% { opacity: 1; transform: translateX(-4px); }
+  12% { transform: translateX(3px); }
+  14% { opacity: 0.2; transform: translateX(0); }
+  18% { opacity: 1; }
+  30% { opacity: 0.6; }
+  32% { opacity: 1; }
+  48% { transform: translateX(0); }
+  50% { opacity: 0.4; transform: translateX(-2px); }
+  52% { opacity: 1; transform: translateX(0); }
+  70% { opacity: 0.8; }
+  72% { opacity: 1; }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+/* No animation at all: the cursor stays solid, the boot texts appear statically. */
+@media (prefers-reduced-motion: reduce) {
+  .lcd-screen__cursor,
+  .boot-screen__text {
+    animation: none;
   }
 }
 

@@ -126,7 +126,10 @@ export function UssdSession() {
     <PhoneShell aside={<HelpPanel onRun={(script) => void runDemo(script)} />}>
       <div className="ussd-session">
         {booting ? (
-          <BootScreen onDone={finishBoot} />
+          // Same screen box as LcdScreen, so the boot text gets the glow and scanlines.
+          <div className="lcd-screen lcd-screen--boot">
+            <BootScreen onDone={finishBoot} />
+          </div>
         ) : (
           <LcdScreen body={body} input={input} hint={hint} />
         )}

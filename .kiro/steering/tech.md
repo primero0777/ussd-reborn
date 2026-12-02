@@ -47,12 +47,18 @@ Option `0` at the root is the AI mode stub (`*369*0#`). It prompts for free text
 `handleUssd` **never throws**. It wraps all internal logic in try/catch and returns `END Erreur technique. Réessayez.` on any unexpected error. Only the internal `respond()` helper throws (at the boundary where a response would exceed 182 chars), and that throw is caught by `handleUssd`.
 
 ## API (`/api`)
-Vercel serverless functions, TypeScript. Each function:
-1. Parses the POST body: `{ sessionId: string, serviceCode: string, phoneNumber: string, text: string }` (Africa's Talking gateway format).
-2. Calls `handleUssd({ text })` from `ussd-core`.
-3. Returns `{ type, body }` as JSON.
+One Vercel serverless function, `/api/ussd`, written in TypeScript in `api/_src/ussd.ts`. It:
+1. Rejects any method other than POST with 405 and `Allow: POST`.
+2. Parses the POST body, form-encoded or JSON: `{ sessionId: string, serviceCode: string, phoneNumber: string, text: string }` (Africa's Talking gateway format). A malformed body gives 400, an unsupported content type gives 415.
+3. Calls `handleUssd({ text })` from `ussd-core`.
+4. Returns HTTP 200, `Content-Type: text/plain; charset=utf-8`, body `` `${type} ${body}` ``.
 
 No session state is stored. No environment variables are read for mock data.
+
+### Deployment bundle
+The deployed function is not the TypeScript source. `pnpm build` bundles `api/_src/ussd.ts` together with `ussd-core` into a single ESM file, `api/_build/ussd.mjs` (Vite SSR build, config in `web/vite.api.config.ts`). The committed entry `api/ussd.js` re-exports it. This is required because the Vercel Node runtime cannot resolve `ussd-core`'s raw `.ts` exports or extensionless ESM imports. Details and rules: see "API bundling" in `structure.md`.
+
+`scripts/smoke-api.mjs` (`pnpm smoke:api`) loads `api/ussd.js` with plain Node ESM after the build, with no Vite and no TypeScript loader, to catch runtime module-resolution errors before deploy.
 
 ## Frontend (`/web`)
 React + Vite. Key components:
@@ -68,7 +74,12 @@ The frontend **never** implements USSD logic directly. All routing decisions com
 - Tailwind CSS or plain CSS modules — pick one and stay consistent.
 - Colour palette: `#0f0f0f` body, `#1a2e1a` screen background, `#39ff14` (or similar phosphor green) for text.
 - Font: a monospace bitmap-style font (e.g. `Courier New` or a web font like `Share Tech Mono`).
-- No shadows, gradients, or animations beyond cursor blink and boot sequence.
+- No shadows or gradients, with exactly two allowed visual exceptions, both limited to the LcdScreen:
+  - **Phosphor glow**: a light green `text-shadow` on LcdScreen text (including the boot text).
+  - **CRT scanlines**: a subtle, static scanline overlay on the screen (a `repeating-linear-gradient` on a non-interactive pseudo-element is the allowed way to draw it).
+  No other `box-shadow`, `text-shadow` or gradient anywhere.
+- No animations beyond the cursor blink and the boot sequence (`NO SIGNAL...` then a flickering `LINK RESTORED`, 3 seconds max in total). The scanlines never move.
+- Respect `prefers-reduced-motion: reduce`: disable every animation (cursor blink and boot flicker). The boot texts still appear, statically.
 
 ## Testing
 
@@ -121,15 +132,17 @@ test('all five properties hold for any text', () => {
 - Boundary: exactly 182-character response bodies.
 
 ### CI
-GitHub Actions (or Vercel's build pipeline): `vitest run` must pass before any deploy. The property test is a hard gate.
+GitHub Actions (`.github/workflows/ci.yml`) runs, in order: `pnpm check:manifests`, `pnpm lint`, `pnpm build` (which also builds the API bundle), `pnpm smoke:api`, then `pnpm test`. Any failure fails the job and blocks deploy. The property test is a hard gate.
 
-## Dev commands (expected, establish in package.json)
+## Dev commands (package.json)
 ```
-pnpm dev          # starts Vite dev server + local API (via vercel dev)
-pnpm test         # vitest run (all packages)
-pnpm test:watch   # vitest watch
-pnpm build        # vite build + tsc for api
-pnpm lint         # eslint + tsc --noEmit
+pnpm dev              # Vite dev server; /api/ussd served in-process from api/_src (no Vercel CLI)
+pnpm test             # vitest run (all packages)
+pnpm test:watch       # vitest watch
+pnpm build            # tsc --noEmit + vite build for web, tsc --noEmit for api, then the API bundle (api/_build/ussd.mjs)
+pnpm smoke:api        # after build: load api/ussd.js with plain Node and check 405 / CON / END
+pnpm lint             # tsc --noEmit in every package (no ESLint installed)
+pnpm check:manifests  # fail if any package.json lists a DB client or auth library
 ```
 
 ## Dependency rules

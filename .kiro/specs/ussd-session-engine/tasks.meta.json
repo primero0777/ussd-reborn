@@ -207,6 +207,37 @@
         "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
         "timestamp": 1796206092209
       }
+    ],
+    "8.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)": [
+      {
+        "executionId": "5fb8d4ee-942a-4acf-9d25-09958c04b08b",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206455712
+      },
+      {
+        "executionId": "5fb8d4ee-942a-4acf-9d25-09958c04b08b",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206618640
+      }
+    ],
+    "8.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample": [
+      {
+        "executionId": "5fb8d4ee-942a-4acf-9d25-09958c04b08b",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206636077
+      },
+      {
+        "executionId": "5fb8d4ee-942a-4acf-9d25-09958c04b08b",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206912340
+      }
+    ],
+    "8. Write property-based tests in `tests/property.test.ts` (early gate)": [
+      {
+        "executionId": "5fb8d4ee-942a-4acf-9d25-09958c04b08b",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206913282
+      }
     ]
   }
 }

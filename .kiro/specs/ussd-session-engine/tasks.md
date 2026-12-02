@@ -72,11 +72,11 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - `"2*1*2*3*4"` → END `'Choix invalide.'` (5 segments exceeds option 2 max depth of 4)
     - _Requirements: 3.1, 3.2, 3.3, 4.1, 4.2, 4.3_
 
-- [ ] 8. Write property-based tests in `tests/property.test.ts` (early gate)
-  - [ ] 8.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)
+- [x] 8. Write property-based tests in `tests/property.test.ts` (early gate)
+  - [x] 8.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)
     - Import `MOCK_ACCOUNT` from `../src/data/accounts` for balance bounds in `realisticText` and `transferFlow`
     - _Requirements: 12.6, 12.7_
-  - [ ] 8.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample
+  - [x] 8.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample
     - Property 1 (type validity): `expect(['CON', 'END']).toContain(r.type)` — Validates: Req 1.1, 2.1, 12.1
     - Property 2 (length invariant): `` expect(`${r.type} ${r.body}`.length).toBeLessThanOrEqual(182) `` — Validates: Req 2.2, 12.2
     - Property 3 (no-throw): reaching the assertion line proves it — Validates: Req 1.4, 1.5, 12.3

@@ -102,7 +102,7 @@ The `ussd-session-engine` is the pure TypeScript state machine that powers the `
 
 #### Acceptance Criteria
 
-1. WHEN `text` is `"3"`, THE Router SHALL return a CON response listing the available routes (Lomé–Kara, Lomé–Kpalimé), written in French.
+1. WHEN `text` is `"3"`, THE Router SHALL return a CON response listing the available routes (Lomé - Kara, Lomé - Kpalimé), written in French.
 2. WHEN `text` matches `"3*<route>"` and `<route>` selects a valid route, THE Router SHALL return an END response containing the mock departure times for that route, written in French.
 3. WHEN `text` matches `"3*<route>"` and `<route>` does not correspond to a valid route, THE Router SHALL return an END response with a French error message.
 4. THE bus schedule data SHALL come from the static mock data in `packages/ussd-core/src/data/bus-schedules.ts`.

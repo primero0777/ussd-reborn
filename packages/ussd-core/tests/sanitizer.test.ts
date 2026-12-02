@@ -61,3 +61,19 @@ describe('sanitize: budget (3.4, 3.5, 11.6)', () => {
     expect(`END ${out}`.length).toBe(182);
   });
 });
+
+describe('sanitize: French accents of the GSM basic alphabet are kept as-is', () => {
+  it('leaves an AI answer with "à" unchanged', () => {
+    expect(sanitize('Pharmacie de garde à Kara')).toBe('Pharmacie de garde à Kara');
+  });
+
+  it('keeps à é è ù ì ò É Ç', () => {
+    const accents = 'à é è ù ì ò É Ç';
+    expect(sanitize(accents)).toBe(accents);
+  });
+
+  it('keeps them when the model sends decomposed letters (a + combining accent)', () => {
+    const decomposed = 'Pharmacie de garde a\u0300 Kara, e\u0301 e\u0300 u\u0300 C\u0327';
+    expect(sanitize(decomposed)).toBe('Pharmacie de garde à Kara, é è ù Ç');
+  });
+});

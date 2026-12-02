@@ -76,3 +76,10 @@
   background: var(--color-key-pressed, #39ff14);
   color: var(--color-key-pressed-text, #0f0f0f);
 }
+
+/* Loaded after phone.css, so the mobile full-width rule has to live here too. */
+@media (max-width: 599px) {
+  .help-panel {
+    max-width: none;
+  }
+}

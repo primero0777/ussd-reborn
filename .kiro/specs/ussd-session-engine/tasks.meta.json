@@ -238,6 +238,249 @@
         "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
         "timestamp": 1796206913282
       }
+    ],
+    "9.1 Create `packages/ussd-core/src/menus/balance.ts` exporting `balance(segments: string[], respond: RespondFn): UssdResponse`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207175704
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207233814
+      }
+    ],
+    "9.2 Create `packages/ussd-core/tests/balance.test.ts` with unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207237272
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207297610
+      }
+    ],
+    "9. Implement `src/menus/balance.ts` and balance unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207297754
+      }
+    ],
+    "10.1 Create `packages/ussd-core/src/menus/transfer.ts` exporting `transfer(segments: string[], respond: RespondFn): UssdResponse`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207298399
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207360565
+      }
+    ],
+    "10.2 Create `packages/ussd-core/tests/transfer.test.ts` with unit tests covering all ten acceptance criteria": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207366151
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207453556
+      }
+    ],
+    "10. Implement `src/menus/transfer.ts` and transfer unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207453667
+      }
+    ],
+    "10.3 Write a positive-case `fc.property` test in `tests/transfer.test.ts` using `validNum` and `fc.integer({ min: 1, max: MOCK_ACCOUNT.balance }).map(String)` as arbitraries; assert that `text = \"2*{num}*{amt}*1\"` always returns `type === 'END'` and body contains `'Transfert confirmé'`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207454818
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207610502
+      }
+    ],
+    "11.1 Create `packages/ussd-core/src/menus/bus.ts` exporting `bus(segments: string[], respond: RespondFn): UssdResponse`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207611291
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207684228
+      }
+    ],
+    "11.2 Create `packages/ussd-core/tests/bus.test.ts` with unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207687699
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207728217
+      }
+    ],
+    "11. Implement `src/menus/bus.ts` and bus unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207728330
+      }
+    ],
+    "12.1 Create `packages/ussd-core/src/menus/pharmacy.ts` exporting `pharmacy(segments: string[], respond: RespondFn): UssdResponse`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207728676
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207788477
+      }
+    ],
+    "12.2 Create `packages/ussd-core/tests/pharmacy.test.ts` with unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207788736
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207840082
+      }
+    ],
+    "12. Implement `src/menus/pharmacy.ts` and pharmacy unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207840536
+      }
+    ],
+    "13.1 Create `packages/ussd-core/src/menus/ai-stub.ts` exporting `aiStub(segments: string[], respond: RespondFn): UssdResponse`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207841996
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207904029
+      }
+    ],
+    "13.2 Create `packages/ussd-core/tests/ai-stub.test.ts` with unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207907711
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207960067
+      }
+    ],
+    "13. Implement `src/menus/ai-stub.ts` and AI stub unit tests": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207961041
+      }
+    ],
+    "14. Checkpoint — ensure all unit tests pass": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796207969334
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208038024
+      }
+    ],
+    "15.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208053680
+      }
+    ],
+    "15.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208057683
+      }
+    ],
+    "15. Write property-based tests in `tests/property.test.ts`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208057824
+      }
+    ],
+    "16.1 Create `.github/workflows/ci.yml` with a job that runs `pnpm install` then `pnpm test` on every push and pull request to `main`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208063156
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208130209
+      }
+    ],
+    "16.2 Create the monorepo root `package.json` with `\"workspaces\"` (or rely on `pnpm-workspace.yaml`) and a root-level `\"test\"` script that delegates to `pnpm -r run test`": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208064522
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208131549
+      }
+    ],
+    "16. Configure the CI gate": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208131799
+      }
+    ],
+    "17. Final checkpoint — ensure all tests pass": [
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208136980
+      },
+      {
+        "executionId": "ef5fcab5-d4e4-4107-96a3-04111975b842",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796208232565
+      }
     ]
   }
 }

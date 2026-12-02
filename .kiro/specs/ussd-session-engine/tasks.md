@@ -86,18 +86,18 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - Rationale: property tests run before menu handlers are built — the five invariant properties must hold for any input, including inputs that go unrecognised. This catches regressions as each handler is added.
     - _Requirements: 12.6, 12.7, 12.8_
 
-- [ ] 9. Implement `src/menus/balance.ts` and balance unit tests
-  - [ ] 9.1 Create `packages/ussd-core/src/menus/balance.ts` exporting `balance(segments: string[], respond: RespondFn): UssdResponse`
+- [x] 9. Implement `src/menus/balance.ts` and balance unit tests
+  - [x] 9.1 Create `packages/ussd-core/src/menus/balance.ts` exporting `balance(segments: string[], respond: RespondFn): UssdResponse`
     - Return `respond('END', \`Votre solde: ${formatFcfa(MOCK_ACCOUNT.balance)}.\`)`
     - Import `formatFcfa` from `../format` and `MOCK_ACCOUNT` from `../data/accounts`
     - _Requirements: 5.1, 5.2, 5.3_
-  - [ ] 9.2 Create `packages/ussd-core/tests/balance.test.ts` with unit tests
+  - [x] 9.2 Create `packages/ussd-core/tests/balance.test.ts` with unit tests
     - `"1"` → END, body contains `"25 000 FCFA"` and `"Votre solde"`
     - `"1*x"` → END `'Choix invalide.'` (segment guard in router, not in handler)
     - _Requirements: 5.1, 5.2, 4.1_
 
-- [ ] 10. Implement `src/menus/transfer.ts` and transfer unit tests
-  - [ ] 10.1 Create `packages/ussd-core/src/menus/transfer.ts` exporting `transfer(segments: string[], respond: RespondFn): UssdResponse`
+- [x] 10. Implement `src/menus/transfer.ts` and transfer unit tests
+  - [x] 10.1 Create `packages/ussd-core/src/menus/transfer.ts` exporting `transfer(segments: string[], respond: RespondFn): UssdResponse`
     - Branch on `segments.length`: 1 → prompt recipient; 2 → validate number; 3 → validate number + amount + balance check → confirmation CON; 4 → re-validate everything, `segments[3] === '1'` → success, else → cancel
     - Re-validation at step 4: re-derive correctness from scratch (stateless); do not assume prior steps were valid
     - Number validation: `/^\d{8}$/`; on failure at step 2 → `respond('END', 'Numéro invalide. Transfert annulé.')`
@@ -108,7 +108,7 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - Cancel body: `Transfert annulé.`
     - Import `formatFcfa` from `../format`, `MOCK_ACCOUNT` from `../data/accounts`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10_
-  - [ ] 10.2 Create `packages/ussd-core/tests/transfer.test.ts` with unit tests covering all ten acceptance criteria
+  - [x] 10.2 Create `packages/ussd-core/tests/transfer.test.ts` with unit tests covering all ten acceptance criteria
     - `"2"` → CON, body prompts for recipient in French
     - `"2*70123456"` → CON, body prompts for amount in French
     - `"2*abc"` → END `'Numéro invalide. Transfert annulé.'`
@@ -125,32 +125,32 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - `"2*70123456*5000*0"` → END `'Transfert annulé.'` (non-"1" reply cancels)
     - Re-validation at step 4: `"2*abc*5000*1"` → END error (not success), proving step 4 re-validates
     - _Requirements: 6.1–6.10_
-  - [ ]* 10.3 Write a positive-case `fc.property` test in `tests/transfer.test.ts` using `validNum` and `fc.integer({ min: 1, max: MOCK_ACCOUNT.balance }).map(String)` as arbitraries; assert that `text = "2*{num}*{amt}*1"` always returns `type === 'END'` and body contains `'Transfert confirmé'`
+  - [x]* 10.3 Write a positive-case `fc.property` test in `tests/transfer.test.ts` using `validNum` and `fc.integer({ min: 1, max: MOCK_ACCOUNT.balance }).map(String)` as arbitraries; assert that `text = "2*{num}*{amt}*1"` always returns `type === 'END'` and body contains `'Transfert confirmé'`
     - This proves the forward direction of Property 4: a valid complete transfer always produces success (the five-property loop in task 8 only tests the inverse — that "Transfert confirmé" implies validity)
     - _Requirements: 6.7, 6.9, 12.4_
 
-- [ ] 11. Implement `src/menus/bus.ts` and bus unit tests
-  - [ ] 11.1 Create `packages/ussd-core/src/menus/bus.ts` exporting `bus(segments: string[], respond: RespondFn): UssdResponse`
+- [x] 11. Implement `src/menus/bus.ts` and bus unit tests
+  - [x] 11.1 Create `packages/ussd-core/src/menus/bus.ts` exporting `bus(segments: string[], respond: RespondFn): UssdResponse`
     - `segments.length === 1` → CON listing routes from `BUS_ROUTES` (numbered by their `id`)
     - `segments.length === 2` → find `BUS_ROUTES.find(r => r.id === segments[1])`; found → END with departures; not found → END French error
     - Import `BUS_ROUTES` from `../data/bus-schedules`
     - Use only French text and GSM 7-bit characters
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
-  - [ ] 11.2 Create `packages/ussd-core/tests/bus.test.ts` with unit tests
+  - [x] 11.2 Create `packages/ussd-core/tests/bus.test.ts` with unit tests
     - `"3"` → CON, body lists both routes (Lomé - Kara and Lomé - Kpalimé)
     - `"3*1"` → END, body contains all three Lomé - Kara departure times (06:00, 09:00, 14:00)
     - `"3*2"` → END, body contains all three Lomé - Kpalimé departure times (07:30, 11:00, 16:00)
     - `"3*9"` → END, French error message
     - _Requirements: 7.1, 7.2, 7.3_
 
-- [ ] 12. Implement `src/menus/pharmacy.ts` and pharmacy unit tests
-  - [ ] 12.1 Create `packages/ussd-core/src/menus/pharmacy.ts` exporting `pharmacy(segments: string[], respond: RespondFn): UssdResponse`
+- [x] 12. Implement `src/menus/pharmacy.ts` and pharmacy unit tests
+  - [x] 12.1 Create `packages/ussd-core/src/menus/pharmacy.ts` exporting `pharmacy(segments: string[], respond: RespondFn): UssdResponse`
     - `segments.length === 1` → CON listing cities from `PHARMACIES` (numbered by their `id`)
     - `segments.length === 2` → find `PHARMACIES.find(c => c.id === segments[1])`; found → END listing pharmacy names and addresses; not found → END French error
     - Import `PHARMACIES` from `../data/pharmacies`
     - Use only French text and GSM 7-bit characters
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
-  - [ ] 12.2 Create `packages/ussd-core/tests/pharmacy.test.ts` with unit tests
+  - [x] 12.2 Create `packages/ussd-core/tests/pharmacy.test.ts` with unit tests
     - `"4"` → CON, body lists all three cities (Lomé, Kara, Kpalimé)
     - `"4*1"` → END, body contains `"Pharmacie du Port"` and `"Bd du Mono"`
     - `"4*2"` → END, body contains `"Pharmacie Centrale"` and `"Av. Tchamba"`
@@ -158,26 +158,26 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - `"4*9"` → END, French error message
     - _Requirements: 8.1, 8.2, 8.3_
 
-- [ ] 13. Implement `src/menus/ai-stub.ts` and AI stub unit tests
-  - [ ] 13.1 Create `packages/ussd-core/src/menus/ai-stub.ts` exporting `aiStub(segments: string[], respond: RespondFn): UssdResponse`
+- [x] 13. Implement `src/menus/ai-stub.ts` and AI stub unit tests
+  - [x] 13.1 Create `packages/ussd-core/src/menus/ai-stub.ts` exporting `aiStub(segments: string[], respond: RespondFn): UssdResponse`
     - `segments.length === 1` → `respond('CON', 'Entrez votre demande:')`
     - `segments.length === 2` → `respond('END', 'Service IA disponible prochainement.')`
     - _Requirements: 9.1, 9.2, 9.3_
-  - [ ] 13.2 Create `packages/ussd-core/tests/ai-stub.test.ts` with unit tests
+  - [x] 13.2 Create `packages/ussd-core/tests/ai-stub.test.ts` with unit tests
     - `"0"` → CON, body is `'Entrez votre demande:'`
     - `"0*bonjour"` → END `'Service IA disponible prochainement.'`
     - `"0*besoin aide"` → END `'Service IA disponible prochainement.'`
     - `"0*"` → END `'Service IA disponible prochainement.'` (empty-string second segment still matches `segments.length === 2`)
     - _Requirements: 9.1, 9.2_
 
-- [ ] 14. Checkpoint — ensure all unit tests pass
+- [x] 14. Checkpoint — ensure all unit tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 15. Write property-based tests in `tests/property.test.ts`
-  - [ ] 15.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)
+- [x] 15. Write property-based tests in `tests/property.test.ts`
+  - [x] 15.1 Define the three fast-check arbitraries: `anyText` (`fc.string()`), `realisticText` (array of 0–6 segments from a realistic pool joined with `*`), and `transferFlow` (builds 1–4 segment transfer paths from `validNum`/`invalidNum`/`validAmt`/`overAmt`/`invalidAmt`/`reply`)
     - Import `MOCK_ACCOUNT` from `../src/data/accounts` for balance bounds in `realisticText` and `transferFlow`
     - _Requirements: 12.6, 12.7_
-  - [ ] 15.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample
+  - [x] 15.2 Write a parameterised loop over all three arbitraries that asserts all six correctness properties for each `text` sample
     - Property 1 (type validity): `expect(['CON', 'END']).toContain(r.type)` — Validates: Req 1.1, 2.1, 12.1
     - Property 2 (length invariant): `` expect(`${r.type} ${r.body}`.length).toBeLessThanOrEqual(182) `` — Validates: Req 2.2, 12.2
     - Property 3 (no-throw): reaching the assertion line proves it — Validates: Req 1.4, 1.5, 12.3
@@ -186,16 +186,16 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - Property 6 (GSM character-set): `expect(r.body).not.toMatch(FORBIDDEN_PATTERN)` where `FORBIDDEN_PATTERN = /[êôâîûëïç]|[\u2192\u2190\u21D2]|\u202F|[\u201C\u201D\u2018\u2019]/u` — Validates: Req 12.8
     - _Requirements: 12.1–12.8_
 
-- [ ] 16. Configure the CI gate
-  - [ ] 16.1 Create `.github/workflows/ci.yml` with a job that runs `pnpm install` then `pnpm test` on every push and pull request to `main`
+- [x] 16. Configure the CI gate
+  - [x] 16.1 Create `.github/workflows/ci.yml` with a job that runs `pnpm install` then `pnpm test` on every push and pull request to `main`
     - Use `ubuntu-latest`, Node 20, and `pnpm/action-setup` for pnpm
     - `pnpm test` runs `vitest run` across all packages; any failure blocks merge
     - _Requirements: 12.1–12.7 (CI gate for property tests)_
-  - [ ] 16.2 Create the monorepo root `package.json` with `"workspaces"` (or rely on `pnpm-workspace.yaml`) and a root-level `"test"` script that delegates to `pnpm -r run test`
+  - [x] 16.2 Create the monorepo root `package.json` with `"workspaces"` (or rely on `pnpm-workspace.yaml`) and a root-level `"test"` script that delegates to `pnpm -r run test`
     - Also create `pnpm-workspace.yaml` listing `packages/*` and `api` and `web` as workspace members
     - _Requirements: 12.1–12.7_
 
-- [ ] 17. Final checkpoint — ensure all tests pass
+- [x] 17. Final checkpoint — ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

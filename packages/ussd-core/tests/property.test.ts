@@ -157,7 +157,7 @@ for (const [label, arb] of propertyArbitraries) {
     });
 
     // Feature: ussd-session-engine, Property 4: transfer-safety
-    // Vacuously true until the handlers are wired (task 10 adds the positive case).
+    // Non-vacuous: transferFlow reaches the success branch (e.g. "2*<num>*<amt>*1"). The positive direction is covered in transfer.test.ts.
     // **Validates: Requirements 12.4**
     test(`Property 4 (transfer safety) - ${label}`, () => {
       fc.assert(

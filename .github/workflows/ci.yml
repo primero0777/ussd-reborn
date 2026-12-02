@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # No `version:` here: pnpm/action-setup@v4 reads the `packageManager`
+      # field of the root package.json.
+      - uses: pnpm/action-setup@v4
+
+      # Must come after pnpm/action-setup so that `cache: pnpm` finds pnpm.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck ussd-core
+        run: pnpm --filter ./packages/ussd-core exec tsc --noEmit
+
+      # HARD GATE: `pnpm test` runs the property-based tests (fast-check,
+      # packages/ussd-core/tests/property.test.ts). Any failure fails this job
+      # and blocks the merge. Do not add `continue-on-error` to this step.
+      - name: Test (includes property-based hard gate)
+        run: pnpm test

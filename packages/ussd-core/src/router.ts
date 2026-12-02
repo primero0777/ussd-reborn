@@ -1,3 +1,8 @@
+import { aiStub } from './menus/ai-stub';
+import { balance } from './menus/balance';
+import { bus } from './menus/bus';
+import { pharmacy } from './menus/pharmacy';
+import { transfer } from './menus/transfer';
 import { respond } from './respond';
 import type { RespondFn } from './respond';
 import type { UssdResponse } from './types';
@@ -31,13 +36,16 @@ export function router(text: string): UssdResponse {
   switch (root) {
     case '':
       return mainMenu(respond);
-    case '1': // balance
-    case '2': // transfer
-    case '3': // bus
-    case '4': // pharmacy
-    case '0': // aiStub
-      // TODO(tâches 9-13): brancher le gestionnaire
-      return respond('END', 'Choix invalide.');
+    case '1':
+      return balance(segments, respond);
+    case '2':
+      return transfer(segments, respond);
+    case '3':
+      return bus(segments, respond);
+    case '4':
+      return pharmacy(segments, respond);
+    case '0':
+      return aiStub(segments, respond);
     default:
       return respond('END', 'Choix invalide.');
   }

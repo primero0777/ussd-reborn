@@ -248,7 +248,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - _Requirements: 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12_
 
 - [ ] 10. Add mobile support
-  - [-] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
+  - [ ] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
     - Under 600px: the shell fills the viewport and each key is at least 44 by 44 CSS pixels
     - Tap handling is identical to click. The 20 by 10 LCD grid is preserved
     - _Requirements: 16.1, 16.2, 16.3, 16.4_

@@ -2,6 +2,7 @@
   "private": true,
   "packageManager": "pnpm@12.25.1",
   "scripts": {
+    "dev": "pnpm --filter web dev",
     "test": "pnpm -r test",
     "test:watch": "pnpm -r test:watch",
     "build": "pnpm -r build",

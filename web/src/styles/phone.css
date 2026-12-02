@@ -1,0 +1,216 @@
+/* USSD Reborn - phone simulator styles (plain CSS, one stylesheet).
+   Only two animations are allowed: the cursor blink and the boot glitch.
+   No shadows, no gradients. */
+
+:root {
+  --color-body: #0f0f0f;
+  --color-screen: #1a2e1a;
+  --color-text: #39ff14;
+  --color-key: #1c1c1c;
+  --color-key-pressed: #39ff14;
+  --color-key-pressed-text: #0f0f0f;
+  --color-border: #39ff14;
+  --font-mono: 'Share Tech Mono', 'Courier New', Courier, monospace;
+
+  /* LCD grid constants: 20 columns x 10 lines + 1 input line. */
+  --lcd-columns: 20;
+  --lcd-lines: 10;
+  --lcd-input-lines: 1;
+  --lcd-line-height: 1.4em;
+  --lcd-font-size: 18px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-body);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+body {
+  min-height: 100vh;
+}
+
+/* ---------- Shell ---------- */
+
+.simulator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.phone-shell {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 320px;
+  margin: 0 auto;
+  padding: 24px 20px 28px;
+  background: var(--color-body);
+  border: 2px solid #2a2a2a;
+  border-radius: 28px 28px 40px 40px;
+  font-family: var(--font-mono);
+}
+
+.phone-shell__bezel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  background: #050505;
+  border: 2px solid #2a2a2a;
+  border-radius: 8px;
+}
+
+/* ---------- LCD ---------- */
+
+.lcd-screen {
+  box-sizing: content-box;
+  width: calc(var(--lcd-columns) * 1ch);
+  height: calc((var(--lcd-lines) + var(--lcd-input-lines)) * var(--lcd-line-height));
+  margin: 0 auto;
+  padding: 8px;
+  overflow: hidden;
+  background: var(--color-screen);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--lcd-font-size);
+  line-height: var(--lcd-line-height);
+  white-space: pre;
+}
+
+.lcd-screen__body {
+  height: calc(var(--lcd-lines) * var(--lcd-line-height));
+  overflow: hidden;
+}
+
+.lcd-screen__line {
+  height: var(--lcd-line-height);
+  white-space: pre;
+}
+
+.lcd-screen__input {
+  height: calc(var(--lcd-input-lines) * var(--lcd-line-height));
+  overflow: hidden;
+  white-space: pre;
+}
+
+.lcd-screen__cursor {
+  display: inline-block;
+  width: 1ch;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--color-text);
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Keypad ---------- */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.keypad__key {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 0;
+  background: var(--color-key);
+  color: var(--color-text);
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keypad__key:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+.keypad__key--pressed,
+.keypad__key:active {
+  background: var(--color-key-pressed);
+  color: var(--color-key-pressed-text);
+}
+
+.keypad__key--call {
+  border-color: #39ff14;
+}
+
+.keypad__key--end {
+  border-color: #ff3b3b;
+  color: #ff3b3b;
+}
+
+.keypad__key--end.keypad__key--pressed,
+.keypad__key--end:active {
+  background: #ff3b3b;
+  color: var(--color-key-pressed-text);
+}
+
+/* ---------- Boot screen ---------- */
+
+.boot-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  text-align: center;
+}
+
+.boot-screen__text {
+  display: inline-block;
+  animation: boot-glitch 0.4s steps(2, end) infinite;
+}
+
+@keyframes boot-glitch {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  20% {
+    opacity: 0.4;
+    transform: translateX(-2px);
+  }
+  40% {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+  60% {
+    opacity: 0.2;
+    transform: translateX(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

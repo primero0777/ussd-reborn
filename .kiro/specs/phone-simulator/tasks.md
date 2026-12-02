@@ -8,7 +8,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
 
 ## Tasks
 
-- [ ] 1. Scaffold the `api` and `web` workspace packages
+- [x] 1. Scaffold the `api` and `web` workspace packages
   - Add `api` and `web` to `pnpm-workspace.yaml`
   - Create `api/package.json`, `api/tsconfig.json` and `web/package.json`, `web/tsconfig.json`, both extending `tsconfig.base.json` in strict mode and depending on `ussd-core` through the workspace
   - Add dev dependencies: `vitest`, `fast-check`, and for `web` also `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `jsdom`, `@testing-library/react`
@@ -18,13 +18,13 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
   - Add no database client and no auth library
   - _Requirements: 17.1, 17.2, 17.3, 17.5_
 
-- [ ] 2. Implement the shared API pure libraries
-  - [ ] 2.1 Implement `api/parse-request.ts` (Request_Parser)
+- [x] 2. Implement the shared API pure libraries
+  - [x] 2.1 Implement `api/parse-request.ts` (Request_Parser)
     - Export `GatewayFields` and `parseGatewayRequest(contentType, rawBody)` returning `GatewayFields | 'unsupported-content-type' | 'malformed'`
     - Form body is parsed with `URLSearchParams`, JSON body with `JSON.parse`. A missing `text` becomes `""`. The function never throws
     - _Requirements: 1.1, 1.2, 1.3, 1.6, 1.7_
 
-  - [ ] 2.2 Implement `api/respond-format.ts`
+  - [x] 2.2 Implement `api/respond-format.ts`
     - Export `formatGatewayResponse(result: UssdResponse)` returning status 200, header `Content-Type: text/plain; charset=utf-8` and body `` `${type} ${body}` ``
     - Import `UssdResponse` from `ussd-core`
     - _Requirements: 2.2, 2.6, 17.1_
@@ -49,8 +49,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `api/tests/parse-request.test.ts`
     - _Requirements: 1.3, 1.6, 1.7_
 
-- [ ] 3. Implement the `/api/ussd` handler
-  - [ ] 3.1 Implement `api/ussd.ts`
+- [x] 3. Implement the `/api/ussd` handler
+  - [x] 3.1 Implement `api/ussd.ts`
     - Reject non-POST with 405 and `Allow: POST`
     - Map `'malformed'` to 400 and `'unsupported-content-type'` to 415, both with the `text/plain` body `END Requête invalide.`
     - Call `handleUssd({ text })` with `text` only, and send the output of `formatGatewayResponse`. Store no state
@@ -68,8 +68,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `api/tests/ussd.test.ts`
     - _Requirements: 1.5, 2.1, 2.6_
 
-- [ ] 4. Implement the Vite dev middleware
-  - [ ] 4.1 Implement `web/vite-plugin-ussd-dev.ts` and register it in `web/vite.config.ts`
+- [x] 4. Implement the Vite dev middleware
+  - [x] 4.1 Implement `web/vite-plugin-ussd-dev.ts` and register it in `web/vite.config.ts`
     - Intercept `POST /api/ussd` and reuse `parseGatewayRequest`, `handleUssd` and `formatGatewayResponse` in-process, importing them from `api/`
     - Return the same status and headers as the API for non-POST, 400 and 415 cases
     - Require no Vercel CLI and no environment variables
@@ -80,34 +80,34 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/dev-middleware.test.ts`
     - _Requirements: 3.1, 3.2, 3.3, 3.5_
 
-- [ ] 5. Checkpoint - Ensure all tests pass
+- [x] 5. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 6. Implement the pure web libraries
-  - [ ] 6.1 Implement `web/src/lib/history-builder.ts`
+- [x] 6. Implement the pure web libraries
+  - [x] 6.1 Implement `web/src/lib/history-builder.ts`
     - Export `historyBuilder(replies: readonly string[]): string` as `replies.join('*')`, with no DOM or network dependency
     - _Requirements: 7.1, 7.2, 7.7, 7.8_
 
-  - [ ] 6.2 Implement `web/src/lib/wrap.ts`
+  - [x] 6.2 Implement `web/src/lib/wrap.ts`
     - Export `wrap(body: string, width: number): string[]`. It splits on `\n` and hard-wraps every `width` characters. Empty lines are preserved and no characters are dropped
     - _Requirements: 11.3, 11.4, 11.5_
 
-  - [ ]* 6.3 Write property test for the History_Builder join
+  - [x] 6.3 Write property test for the History_Builder join
     - **Property 5: History_Builder join (no `*` in replies)**
     - File `web/tests/history-builder.join.property.test.ts`
     - **Validates: Requirements 7.2, 7.3**
 
-  - [ ]* 6.4 Write property test for the History_Builder round trip
+  - [x] 6.4 Write property test for the History_Builder round trip
     - **Property 6: History_Builder round trip (no `*` in replies)**
     - File `web/tests/history-builder.roundtrip.property.test.ts`
     - **Validates: Requirements 7.4**
 
-  - [ ]* 6.5 Write property test for the History_Builder length invariant
+  - [x] 6.5 Write property test for the History_Builder length invariant
     - **Property 7: History_Builder length invariant**
     - File `web/tests/history-builder.length.property.test.ts`
     - **Validates: Requirements 7.5**
 
-  - [ ]* 6.6 Write property test for the History_Builder prefix property
+  - [x] 6.6 Write property test for the History_Builder prefix property
     - **Property 8: History_Builder prefix property**
     - File `web/tests/history-builder.prefix.property.test.ts`
     - **Validates: Requirements 7.6**
@@ -122,8 +122,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/wrap.content.property.test.ts`
     - **Validates: Requirements 11.4, 11.5, 11.7**
 
-- [ ] 7. Implement the session hook
-  - [ ] 7.1 Implement `web/src/hooks/useUssdSession.ts` (Session_Hook)
+- [x] 7. Implement the session hook
+  - [x] 7.1 Implement `web/src/hooks/useUssdSession.ts` (Session_Hook)
     - State: `phase`, `dialBuffer`, `replyBuffer`, `replies`, `serviceCode`, `sessionId`, `lastBody`
     - Handlers for digit/`*`/`#` input, Call/Enter, End/Escape, Backspace and any-key in the End_State
     - Dial `*369#` sends `text=""`. Dial `*369*0#` seeds `replies=['0']` and sends `"0"`. Any other buffer shows `Code MMI invalide.`
@@ -167,27 +167,27 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - `ai-free-text.test.ts`: free text is gated on the dialled service code, not on the body
     - _Requirements: 6.2, 6.5, 6.6, 6.7, 8.1, 8.6, 8.7, 8.9, 9.1, 9.2, 9.3, 9.4, 14.3_
 
-- [ ] 8. Implement the phone components
-  - [ ] 8.1 Create `web/src/styles/phone.css`
+- [x] 8. Implement the phone components
+  - [x] 8.1 Create `web/src/styles/phone.css`
     - Plain CSS, used consistently. Tokens: body `#0f0f0f`, screen `#1a2e1a`, text `#39ff14`, monospace font
     - Styles for the shell, LCD grid (20 columns by 10 lines plus one input line), keypad and boot screen
     - Only the cursor blink and boot glitch animations. No shadows or gradients
     - _Requirements: 4.1, 4.3, 4.5, 11.1_
 
-  - [ ] 8.2 Implement `web/src/components/Keypad.tsx`
+  - [x] 8.2 Implement `web/src/components/Keypad.tsx`
     - Keys `0`-`9`, `*`, `#`, Call and End, with a pressed visual state
     - _Requirements: 4.2, 12.7_
 
-  - [ ] 8.3 Implement `web/src/components/LcdScreen.tsx`
+  - [x] 8.3 Implement `web/src/components/LcdScreen.tsx`
     - Call `wrap(body, 20)` and render up to 10 lines, with no `CON `/`END ` prefix
     - One extra line for the dial/reply buffer and a blinking cursor
     - _Requirements: 4.3, 4.4, 11.1, 11.2, 11.3, 11.4, 11.5_
 
-  - [ ] 8.4 Implement `web/src/components/BootScreen.tsx`
+  - [x] 8.4 Implement `web/src/components/BootScreen.tsx`
     - Render `LINK RESTORED` with a glitch effect and auto-dismiss in under 3 seconds
     - _Requirements: 5.1, 5.5_
 
-  - [ ] 8.5 Implement `web/src/components/UssdSession.tsx`
+  - [x] 8.5 Implement `web/src/components/UssdSession.tsx`
     - Wire `useUssdSession` to Keypad and LcdScreen
     - Ignore all input during boot
     - Attach a `keydown` listener: `0`-`9`, `*`, `#` as keys, Enter as Call, Escape as End, Backspace as delete
@@ -205,7 +205,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/boot-screen.test.ts`
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
 
-  - [ ] 8.8 Implement `PhoneShell.tsx`, `web/src/App.tsx` and `web/src/main.tsx`
+  - [x] 8.8 Implement `PhoneShell.tsx`, `web/src/App.tsx` and `web/src/main.tsx`
     - `PhoneShell` renders the phone body around `UssdSession`. The simulator calls the relative path `/api/ussd`
     - _Requirements: 3.4, 4.1_
 
@@ -224,8 +224,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/unhandled-keys.property.test.ts`
     - **Validates: Requirements 12.5**
 
-- [ ] 9. Implement the help panel and demo scripts
-  - [ ] 9.1 Implement `web/src/lib/demo-scripts.ts` and `web/src/components/HelpPanel.tsx`
+- [x] 9. Implement the help panel and demo scripts
+  - [x] 9.1 Implement `web/src/lib/demo-scripts.ts` and `web/src/components/HelpPanel.tsx`
     - English copy: how to dial `*369#`, and the note "USSD menus are in French, as used daily in Togo"
     - Four Demo_Buttons: "Check balance", "Send money", "Bus to Kara", "AI mode"
     - Fixed scripts:
@@ -236,7 +236,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - Panel styles go in `web/src/styles/help-panel.css`
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9_
 
-  - [ ] 9.2 Wire the help panel into `UssdSession.tsx` and `PhoneShell.tsx`
+  - [x] 9.2 Wire the help panel into `UssdSession.tsx` and `PhoneShell.tsx`
     - Render the panel beside the phone and outside the LCD
     - A demo click discards any open session, returns to idle, then replays each step through the same key path as Keypad presses followed by Call
     - Ignore Demo_Button clicks while a script runs
@@ -248,7 +248,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - _Requirements: 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12_
 
 - [ ] 10. Add mobile support
-  - [ ] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
+  - [~] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
     - Under 600px: the shell fills the viewport and each key is at least 44 by 44 CSS pixels
     - Tap handling is identical to click. The 20 by 10 LCD grid is preserved
     - _Requirements: 16.1, 16.2, 16.3, 16.4_
@@ -259,7 +259,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - _Requirements: 4.1, 4.3, 4.5, 16.1, 16.2, 16.4_
 
 - [ ] 11. Add integration and enumeration tests
-  - [ ] 11.1 Write the in-process transfer flow integration test
+  - [~] 11.1 Write the in-process transfer flow integration test
     - Vitest only, no Playwright or other browser automation, and no mocking of the Core
     - Call the real `api/ussd.ts` handler with `text` values produced by `historyBuilder`
     - Confirm branch: `""` (main menu), `"2"`, `"2*70123456"`, `"2*70123456*5000"`, `"2*70123456*5000*1"` (success, END)
@@ -268,13 +268,13 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/transfer-flow.integration.test.ts`
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8_
 
-  - [ ] 11.2 Write the AI stub flow integration test
+  - [~] 11.2 Write the AI stub flow integration test
     - Dial `*369*0#` gives `text="0"` and the free-text prompt. Reply gives `"0*<reply>"` and an END response
     - Use the real Core through the API handler
     - File `web/tests/ai-stub-flow.integration.test.ts`
     - _Requirements: 14.1, 14.2_
 
-  - [ ] 11.3 Write the LCD grid enumeration test
+  - [~] 11.3 Write the LCD grid enumeration test
     - Walk every reachable Core text with the real `handleUssd`: main menu, balance, invalid root option, all transfer branches (invalid number, invalid or zero amount, insufficient balance, confirm, cancel, over-depth), every bus route and an invalid one, every pharmacy city and an invalid one, and the AI stub
     - Apply `wrap(body, 20)` and assert at most 20 columns and at most 10 lines for each
     - Read bus and pharmacy options from the Core data files so a future Core change breaks the test
@@ -282,7 +282,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - _Requirements: 11.2, 11.6, 11.8, 11.9_
 
 - [ ] 12. Add CI and scripts
-  - [ ] 12.1 Update the root `package.json`, `.github/workflows/ci.yml` and add a manifest check script
+  - [~] 12.1 Update the root `package.json`, `.github/workflows/ci.yml` and add a manifest check script
     - Scripts: `dev` (Vite dev server with the dev middleware, no Vercel CLI), `test` (`vitest run` across `packages/ussd-core`, `api` and `web`), `test:watch`, `build` (`vite build` plus `tsc` for `api`), `lint` (eslint plus `tsc --noEmit`)
     - Add `scripts/check-manifests.mjs`, which fails if any `package.json` lists a database client or an auth library
     - CI runs the manifest check, lint, build and `pnpm test`, and a failure blocks deploy
@@ -293,7 +293,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `scripts/check-manifests.test.ts`
     - _Requirements: 17.5_
 
-- [ ] 13. Final checkpoint - Ensure all tests pass
+- [~] 13. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

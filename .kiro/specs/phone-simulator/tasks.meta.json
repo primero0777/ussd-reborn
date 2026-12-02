@@ -1,0 +1,466 @@
+{
+  "pbtResults": {
+    "6.3 Write property test for the History_Builder join": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211335756
+    },
+    "6.5 Write property test for the History_Builder length invariant": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211422697
+    },
+    "6.6 Write property test for the History_Builder prefix property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796211473164
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold the `api` and `web` workspace packages": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209960998
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209971659
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210331307
+      }
+    ],
+    "2.1 Implement `api/parse-request.ts` (Request_Parser)": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961069
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210335793
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210372515
+      }
+    ],
+    "2.2 Implement `api/respond-format.ts`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961166
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210372873
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210415863
+      }
+    ],
+    "3.1 Implement `api/ussd.ts`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961231
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210419867
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210476680
+      }
+    ],
+    "4.1 Implement `web/vite-plugin-ussd-dev.ts` and register it in `web/vite.config.ts`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961281
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210479832
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210541794
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961330
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210542328
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210570482
+      }
+    ],
+    "6.1 Implement `web/src/lib/history-builder.ts`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961378
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210573603
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210632001
+      }
+    ],
+    "6.2 Implement `web/src/lib/wrap.ts`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961479
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210632406
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211300863
+      }
+    ],
+    "6.3 Write property test for the History_Builder join": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961524
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211301362
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211346251
+      }
+    ],
+    "6.4 Write property test for the History_Builder round trip": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961582
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211346378
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211390131
+      }
+    ],
+    "6.5 Write property test for the History_Builder length invariant": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961629
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211389881
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211433912
+      }
+    ],
+    "6.6 Write property test for the History_Builder prefix property": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961703
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211433410
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211482218
+      }
+    ],
+    "7.1 Implement `web/src/hooks/useUssdSession.ts` (Session_Hook)": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961834
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211482616
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211560467
+      }
+    ],
+    "8.1 Create `web/src/styles/phone.css`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961914
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211560853
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211633533
+      }
+    ],
+    "8.2 Implement `web/src/components/Keypad.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209961962
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211633634
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211695209
+      }
+    ],
+    "8.3 Implement `web/src/components/LcdScreen.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962004
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211695468
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211754186
+      }
+    ],
+    "8.4 Implement `web/src/components/BootScreen.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962116
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211754822
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211806539
+      }
+    ],
+    "8.5 Implement `web/src/components/UssdSession.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962166
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211807107
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211869476
+      }
+    ],
+    "8.8 Implement `PhoneShell.tsx`, `web/src/App.tsx` and `web/src/main.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962222
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211870075
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211931924
+      }
+    ],
+    "9.1 Implement `web/src/lib/demo-scripts.ts` and `web/src/components/HelpPanel.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962271
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211932596
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211995310
+      }
+    ],
+    "9.2 Wire the help panel into `UssdSession.tsx` and `PhoneShell.tsx`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962351
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211995885
+      },
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796212095391
+      }
+    ],
+    "10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962421
+      }
+    ],
+    "11.1 Write the in-process transfer flow integration test": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962471
+      }
+    ],
+    "11.2 Write the AI stub flow integration test": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962527
+      }
+    ],
+    "11.3 Write the LCD grid enumeration test": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962579
+      }
+    ],
+    "12.1 Update the root `package.json`, `.github/workflows/ci.yml` and add a manifest check script": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962691
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796209962745
+      }
+    ],
+    "2. Implement the shared API pure libraries": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210415979
+      }
+    ],
+    "3. Implement the `/api/ussd` handler": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210476761
+      }
+    ],
+    "4. Implement the Vite dev middleware": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796210541866
+      }
+    ],
+    "6. Implement the pure web libraries": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211482282
+      }
+    ],
+    "7. Implement the session hook": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211560566
+      }
+    ],
+    "8. Implement the phone components": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796211932050
+      }
+    ],
+    "9. Implement the help panel and demo scripts": [
+      {
+        "executionId": "170264f7-af8f-4fa4-bf52-12a0526d679d",
+        "chatSessionId": "sess_88e3b380-97a9-4e80-a22c-1040285a836b",
+        "timestamp": 1796212095514
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "buildCommand": "pnpm --filter web build",
+  "outputDirectory": "web/dist",
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/ussd" }]
+}

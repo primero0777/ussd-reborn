@@ -1,0 +1,78 @@
+/* USSD Reborn - help panel styles. Same palette as phone.css; no shadows, no gradients, no animation. */
+
+.help-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 20px;
+  background: var(--color-body, #0f0f0f);
+  color: var(--color-text, #39ff14);
+  border: 2px solid #2a2a2a;
+  border-radius: 8px;
+  font-family: var(--font-mono, 'Courier New', Courier, monospace);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.help-panel__title,
+.help-panel__subtitle {
+  margin: 0 0 8px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.help-panel__title {
+  font-size: 18px;
+}
+
+.help-panel__subtitle {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.help-panel__text,
+.help-panel__note {
+  margin: 0 0 8px;
+}
+
+.help-panel__text code {
+  padding: 0 4px;
+  background: var(--color-screen, #1a2e1a);
+  font-family: inherit;
+}
+
+.help-panel__note {
+  padding-left: 8px;
+  border-left: 2px solid var(--color-text, #39ff14);
+}
+
+.help-panel__demos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.help-panel__demo {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px;
+  background: var(--color-key, #1c1c1c);
+  color: var(--color-text, #39ff14);
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.help-panel__demo:focus-visible {
+  outline: 2px solid var(--color-border, #39ff14);
+  outline-offset: 2px;
+}
+
+.help-panel__demo:active {
+  background: var(--color-key-pressed, #39ff14);
+  color: var(--color-key-pressed-text, #0f0f0f);
+}

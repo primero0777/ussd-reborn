@@ -1,0 +1,38 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Scaffold the `packages/ussd-core` package": [
+      {
+        "executionId": "3606c0bb-242a-46e6-89e8-b30e9bdc0db3",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796190092544
+      },
+      {
+        "executionId": "3606c0bb-242a-46e6-89e8-b30e9bdc0db3",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796191455485
+      }
+    ],
+    "1.1 Create `packages/ussd-core/package.json` with name `ussd-core`, `\"type\": \"module\"`, `exports` pointing to `./src/index.ts`, and dev-dependencies `vitest` and `fast-check`": [
+      {
+        "executionId": "3606c0bb-242a-46e6-89e8-b30e9bdc0db3",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796191454123
+      }
+    ],
+    "1.2 Create `packages/ussd-core/tsconfig.json` extending `../../tsconfig.base.json` with `strict: true` and `moduleResolution: \"bundler\"`": [
+      {
+        "executionId": "3606c0bb-242a-46e6-89e8-b30e9bdc0db3",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796191454790
+      }
+    ],
+    "1.3 Create `packages/ussd-core/vitest.config.ts` enabling globals and pointing include to `tests/**/*.test.ts`": [
+      {
+        "executionId": "3606c0bb-242a-46e6-89e8-b30e9bdc0db3",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796191455354
+      }
+    ]
+  }
+}

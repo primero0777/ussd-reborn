@@ -6,13 +6,13 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
 
 ## Tasks
 
-- [ ] 1. Scaffold the `packages/ussd-core` package
-  - [ ] 1.1 Create `packages/ussd-core/package.json` with name `ussd-core`, `"type": "module"`, `exports` pointing to `./src/index.ts`, and dev-dependencies `vitest` and `fast-check`
+- [x] 1. Scaffold the `packages/ussd-core` package
+  - [x] 1.1 Create `packages/ussd-core/package.json` with name `ussd-core`, `"type": "module"`, `exports` pointing to `./src/index.ts`, and dev-dependencies `vitest` and `fast-check`
     - Declare `"scripts": { "test": "vitest run", "test:watch": "vitest" }`
     - _Requirements: 10.4, 10.5, 11.2_
-  - [ ] 1.2 Create `packages/ussd-core/tsconfig.json` extending `../../tsconfig.base.json` with `strict: true` and `moduleResolution: "bundler"`
+  - [x] 1.2 Create `packages/ussd-core/tsconfig.json` extending `../../tsconfig.base.json` with `strict: true` and `moduleResolution: "bundler"`
     - _Requirements: 10.4, 10.5_
-  - [ ] 1.3 Create `packages/ussd-core/vitest.config.ts` enabling globals and pointing include to `tests/**/*.test.ts`
+  - [x] 1.3 Create `packages/ussd-core/vitest.config.ts` enabling globals and pointing include to `tests/**/*.test.ts`
     - _Requirements: 12.6_
 
 - [ ] 2. Define canonical types in `src/types.ts`

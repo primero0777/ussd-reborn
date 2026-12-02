@@ -16,6 +16,11 @@ function plainText(status: number, body: string): GatewayHttpResponse {
   return { status, headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body };
 }
 
+/** Discreet server log: the reason only, never the key or the question. */
+function logFallback(reason: string): void {
+  console.warn(`[ai] fallback used: ${reason}`);
+}
+
 /**
  * Framework-free core of the endpoint. Pure and stateless, so tests and the
  * Vite dev middleware can call it in-process.
@@ -35,7 +40,7 @@ export async function handleGatewayRequest(
   // Only `text` reaches the Core; sessionId, serviceCode and phoneNumber are ignored.
   const { text } = parsed;
   return formatGatewayResponse(
-    await handleUssdAsync({ text }, deps ?? { ai: makeGeminiAiFromEnv() }),
+    await handleUssdAsync({ text }, deps ?? { ai: makeGeminiAiFromEnv(), onFallback: logFallback }),
   );
 }
 

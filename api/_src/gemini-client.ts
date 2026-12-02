@@ -2,9 +2,21 @@ import type { AiFunction } from 'ussd-core';
 import { SYSTEM_PROMPT } from './system-prompt';
 
 const GEMINI_ENDPOINT_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
-// Stable "flash" model id, checked against the Gemini API models docs.
-const DEFAULT_MODEL = 'gemini-3.8-flash';
+// gemini-3.8-flash answers 503 (overloaded) persistently and 2.5-* models return 404 for new users;
+// 3.5-flash-lite is the replacement the API itself recommends.
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const REQUEST_TIMEOUT_MS = 5000;
+
+/** Why a Gemini call failed. eason is one of: http-<status>, timeout, empty, error. */
+export class GeminiError extends Error {
+  constructor(
+    readonly reason: string,
+    readonly status?: number,
+    readonly apiMessage?: string,
+  ) {
+    super(`Gemini `);
+  }
+}
 
 export type GeminiConfig = { apiKey: string; model?: string };
 
@@ -28,14 +40,28 @@ export function makeGeminiAi(config: GeminiConfig): AiFunction {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { maxOutputTokens: 80 },
         }),
         signal: controller.signal,
       });
-      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+      if (!res.ok) {
+        let apiMessage: string | undefined;
+        try {
+          const body = (await res.json()) as { error?: { message?: unknown } };
+          if (typeof body.error?.message === 'string') apiMessage = body.error.message;
+        } catch {
+          // Non-JSON error body: keep the status only.
+        }
+        throw new GeminiError(`http-${res.status}`, res.status, apiMessage);
+      }
       const data = (await res.json()) as GeminiResponseShape;
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (typeof text !== 'string' || text === '') throw new Error('Gemini: no text in response');
+      if (typeof text !== 'string' || text === '') throw new GeminiError('empty');
       return text;
+    } catch (err) {
+      if (err instanceof GeminiError) throw err;
+      if (controller.signal.aborted) throw new GeminiError('timeout');
+      throw new GeminiError('error');
     } finally {
       clearTimeout(timer);
     }

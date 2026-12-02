@@ -17,10 +17,19 @@ function containsTransferSuccess(text: string): boolean {
   return folded.includes('transfert confirme');
 }
 
+function fallback(question: string, deps: Deps, reason: string): string {
+  try {
+    deps.onFallback?.(reason);
+  } catch {
+    // A failing observer must not change the answer.
+  }
+  return matchFallback(question);
+}
+
 /** Never throws and never rejects: every AI failure mode resolves to the fallback answer. */
 async function resolveAnswer(question: string, deps: Deps): Promise<string> {
   const ai = deps.ai;
-  if (ai === undefined) return matchFallback(question);
+  if (ai === undefined) return fallback(question, deps, 'missing-key');
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   let raw: unknown;
@@ -30,20 +39,19 @@ async function resolveAnswer(question: string, deps: Deps): Promise<string> {
       timer = setTimeout(() => resolve(TIMEOUT), deps.timeoutMs ?? DEFAULT_TIMEOUT_MS);
     });
     raw = await Promise.race([ai(prompt), timeout]);
-  } catch {
-    return matchFallback(question);
+  } catch (err) {
+    const reason = (err as { reason?: unknown } | null)?.reason;
+    return fallback(question, deps, typeof reason === 'string' ? reason : 'error');
   } finally {
     if (timer !== undefined) clearTimeout(timer);
   }
 
-  if (raw === TIMEOUT || typeof raw !== 'string' || raw.trim() === '') {
-    return matchFallback(question);
-  }
+  if (raw === TIMEOUT) return fallback(question, deps, 'timeout');
+  if (typeof raw !== 'string' || raw.trim() === '') return fallback(question, deps, 'empty');
 
   const sanitized = sanitize(raw);
-  if (sanitized === '' || containsTransferSuccess(sanitized)) {
-    return matchFallback(question);
-  }
+  if (sanitized === '') return fallback(question, deps, 'empty');
+  if (containsTransferSuccess(sanitized)) return fallback(question, deps, 'rejected');
   return sanitized;
 }
 

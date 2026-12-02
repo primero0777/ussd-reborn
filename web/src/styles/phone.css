@@ -10,9 +10,14 @@
   --color-key-pressed: #39ff14;
   --color-key-pressed-text: #0f0f0f;
   --color-border: #39ff14;
+  --color-call: #1f7a1f;
+  --color-call-border: #39ff14;
+  --color-end: #8a1c1c;
+  --color-end-border: #ff3b3b;
   --font-mono: 'Share Tech Mono', 'Courier New', Courier, monospace;
 
-  /* LCD grid constants: 20 columns x 10 lines + 1 input line. */
+  /* LCD grid constants: 1 status line + 20 columns x 10 lines + 1 input line. */
+  --lcd-status-lines: 1;
   --lcd-columns: 20;
   --lcd-lines: 10;
   --lcd-input-lines: 1;
@@ -33,14 +38,49 @@ body {
   min-height: 100vh;
 }
 
+/* ---------- Page layout ---------- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 16px;
+}
+
+.app__header {
+  text-align: center;
+}
+
+.app__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 0.15em;
+}
+
+.app__tagline {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
+
 /* ---------- Shell ---------- */
 
+/* Phone and help panel side by side, centred. */
 .simulator {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   justify-content: center;
   gap: 24px;
+}
+
+.simulator > .phone-shell {
+  flex: 0 0 auto;
+}
+
+.simulator > .help-panel {
+  flex: 0 1 320px;
 }
 
 .phone-shell {
@@ -72,7 +112,9 @@ body {
 .lcd-screen {
   box-sizing: content-box;
   width: calc(var(--lcd-columns) * 1ch);
-  height: calc((var(--lcd-lines) + var(--lcd-input-lines)) * var(--lcd-line-height));
+  height: calc(
+    (var(--lcd-status-lines) + var(--lcd-lines) + var(--lcd-input-lines)) * var(--lcd-line-height)
+  );
   margin: 0 auto;
   padding: 8px;
   overflow: hidden;
@@ -82,6 +124,44 @@ body {
   font-size: var(--lcd-font-size);
   line-height: var(--lcd-line-height);
   white-space: pre;
+}
+
+.lcd-screen__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--lcd-line-height);
+  border-bottom: 1px solid var(--color-text);
+  box-sizing: border-box;
+}
+
+.lcd-screen__signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9em;
+}
+
+.lcd-screen__bar {
+  display: inline-block;
+  width: 3px;
+  background: var(--color-text);
+}
+
+.lcd-screen__bar--1 {
+  height: 25%;
+}
+
+.lcd-screen__bar--2 {
+  height: 50%;
+}
+
+.lcd-screen__bar--3 {
+  height: 75%;
+}
+
+.lcd-screen__bar--4 {
+  height: 100%;
 }
 
 .lcd-screen__body {
@@ -155,18 +235,31 @@ body {
   color: var(--color-key-pressed-text);
 }
 
+/* Row 1: Call (left) and End (right). Digits auto-flow from row 2:
+   1 2 3 / 4 5 6 / 7 8 9 / * 0 #. */
 .keypad__key--call {
-  border-color: #39ff14;
+  grid-column: 1;
+  background: var(--color-call);
+  border-color: var(--color-call-border);
+  color: #ffffff;
 }
 
 .keypad__key--end {
-  border-color: #ff3b3b;
-  color: #ff3b3b;
+  grid-column: 3;
+  background: var(--color-end);
+  border-color: var(--color-end-border);
+  color: #ffffff;
+}
+
+.keypad__key--call.keypad__key--pressed,
+.keypad__key--call:active {
+  background: var(--color-call-border);
+  color: var(--color-key-pressed-text);
 }
 
 .keypad__key--end.keypad__key--pressed,
 .keypad__key--end:active {
-  background: #ff3b3b;
+  background: var(--color-end-border);
   color: var(--color-key-pressed-text);
 }
 
@@ -224,6 +317,30 @@ body {
 }
 
 @media (max-width: 599px) {
+  /* No page padding so the shell can reach the viewport edges. */
+  .app {
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  .app__header {
+    padding: 12px 16px;
+  }
+
+  .app__title {
+    font-size: 24px;
+  }
+
+  .app__tagline {
+    font-size: 13px;
+  }
+
+  /* In the column layout a flex-basis would size the panel's height. */
+  .simulator > .help-panel {
+    flex: none;
+  }
+
   .simulator {
     flex-direction: column;
     flex-wrap: nowrap;

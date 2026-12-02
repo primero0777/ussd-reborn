@@ -4,9 +4,10 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "test": "pnpm -r test",
-    "test:watch": "pnpm -r test:watch",
+    "test:watch": "pnpm -r --parallel test:watch",
     "build": "pnpm -r build",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "check:manifests": "node scripts/check-manifests.mjs"
   },
   "engines": {
     "node": ">=20",

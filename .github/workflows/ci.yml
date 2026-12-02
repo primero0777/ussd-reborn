@@ -25,11 +25,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck ussd-core
-        run: pnpm --filter ./packages/ussd-core exec tsc --noEmit
+      # Fails if any package.json lists a database client or an auth library.
+      - name: Manifest check
+        run: pnpm check:manifests
 
-      # HARD GATE: `pnpm test` runs the property-based tests (fast-check,
-      # packages/ussd-core/tests/property.test.ts). Any failure fails this job
-      # and blocks the merge. Do not add `continue-on-error` to this step.
+      # `tsc --noEmit` in strict mode for ussd-core, api and web.
+      - name: Lint (typecheck)
+        run: pnpm lint
+
+      - name: Build
+        run: pnpm build
+
+      # HARD GATE: `pnpm test` runs every suite in ussd-core, api and web,
+      # including the property-based tests, the integration tests and the LCD
+      # grid enumeration test. Any failure fails this job and blocks the merge
+      # and deploy. Do not add `continue-on-error` to this step.
       - name: Test (includes property-based hard gate)
         run: pnpm test

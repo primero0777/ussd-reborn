@@ -247,8 +247,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/help-panel.test.ts`
     - _Requirements: 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8, 15.9, 15.10, 15.11, 15.12_
 
-- [ ] 10. Add mobile support
-  - [ ] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
+- [x] 10. Add mobile support
+  - [x] 10.1 Add Mobile_Viewport styles to `web/src/styles/phone.css`
     - Under 600px: the shell fills the viewport and each key is at least 44 by 44 CSS pixels
     - Tap handling is identical to click. The 20 by 10 LCD grid is preserved
     - _Requirements: 16.1, 16.2, 16.3, 16.4_
@@ -258,8 +258,8 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/styling.test.ts`
     - _Requirements: 4.1, 4.3, 4.5, 16.1, 16.2, 16.4_
 
-- [ ] 11. Add integration and enumeration tests
-  - [~] 11.1 Write the in-process transfer flow integration test
+- [x] 11. Add integration and enumeration tests
+  - [x] 11.1 Write the in-process transfer flow integration test
     - Vitest only, no Playwright or other browser automation, and no mocking of the Core
     - Call the real `api/ussd.ts` handler with `text` values produced by `historyBuilder`
     - Confirm branch: `""` (main menu), `"2"`, `"2*70123456"`, `"2*70123456*5000"`, `"2*70123456*5000*1"` (success, END)
@@ -268,21 +268,21 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `web/tests/transfer-flow.integration.test.ts`
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8_
 
-  - [~] 11.2 Write the AI stub flow integration test
+  - [x] 11.2 Write the AI stub flow integration test
     - Dial `*369*0#` gives `text="0"` and the free-text prompt. Reply gives `"0*<reply>"` and an END response
     - Use the real Core through the API handler
     - File `web/tests/ai-stub-flow.integration.test.ts`
     - _Requirements: 14.1, 14.2_
 
-  - [~] 11.3 Write the LCD grid enumeration test
+  - [x] 11.3 Write the LCD grid enumeration test
     - Walk every reachable Core text with the real `handleUssd`: main menu, balance, invalid root option, all transfer branches (invalid number, invalid or zero amount, insufficient balance, confirm, cancel, over-depth), every bus route and an invalid one, every pharmacy city and an invalid one, and the AI stub
     - Apply `wrap(body, 20)` and assert at most 20 columns and at most 10 lines for each
     - Read bus and pharmacy options from the Core data files so a future Core change breaks the test
     - File `web/tests/lcd-grid.test.ts`
     - _Requirements: 11.2, 11.6, 11.8, 11.9_
 
-- [ ] 12. Add CI and scripts
-  - [~] 12.1 Update the root `package.json`, `.github/workflows/ci.yml` and add a manifest check script
+- [x] 12. Add CI and scripts
+  - [x] 12.1 Update the root `package.json`, `.github/workflows/ci.yml` and add a manifest check script
     - Scripts: `dev` (Vite dev server with the dev middleware, no Vercel CLI), `test` (`vitest run` across `packages/ussd-core`, `api` and `web`), `test:watch`, `build` (`vite build` plus `tsc` for `api`), `lint` (eslint plus `tsc --noEmit`)
     - Add `scripts/check-manifests.mjs`, which fails if any `package.json` lists a database client or an auth library
     - CI runs the manifest check, lint, build and `pnpm test`, and a failure blocks deploy
@@ -293,7 +293,7 @@ Neither `/api` nor `/web` may contain menu text, routing or validation. Every re
     - File `scripts/check-manifests.test.ts`
     - _Requirements: 17.5_
 
-- [~] 13. Final checkpoint - Ensure all tests pass
+- [x] 13. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

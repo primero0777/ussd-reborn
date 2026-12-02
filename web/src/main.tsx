@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/phone.css';
 import './styles/help-panel.css';
+import './styles/hood.css';
 import { App } from './App';
 
 const container = document.getElementById('root');

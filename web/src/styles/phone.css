@@ -1,5 +1,5 @@
 /* USSD Reborn - phone simulator styles (plain CSS, one stylesheet).
-   Only two animations are allowed: the cursor blink and the boot glitch.
+   Only three animations are allowed: the cursor blink, the boot glitch and the loading dots (JS-driven, on the LCD).
    No shadows or gradients, except the LCD phosphor glow and static scanlines.
    All animations are disabled under prefers-reduced-motion. */
 
@@ -66,6 +66,59 @@ body {
   font-size: 15px;
 }
 
+/* Three short facts under the title. Flat chips, no shadow. */
+.app__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app__fact {
+  padding: 6px 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.app__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 16px;
+  border-top: 1px solid #2a2a2a;
+  font-size: 13px;
+  text-align: center;
+}
+
+.app__footer-text {
+  margin: 0;
+  color: #b3b3b3;
+}
+
+.app__footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.app__footer-links a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- Shell ---------- */
 
 /* Phone and help panel side by side, centred. */
@@ -81,32 +134,114 @@ body {
   flex: 0 0 auto;
 }
 
-.simulator > .help-panel {
+.simulator > .simulator__side {
+  display: flex;
   flex: 0 1 320px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
 
 .phone-shell {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  width: 320px;
+  gap: 14px;
+  width: 340px;
   margin: 0 auto;
-  padding: 24px 20px 28px;
+  padding: 22px 24px 32px;
   background: var(--color-body);
-  border: 2px solid #2a2a2a;
-  border-radius: 28px 28px 40px 40px;
+  border: 3px solid #333333;
+  /* Rounded like a real handset: tighter at the earpiece, fuller at the keypad. */
+  border-radius: 48px 48px 64px 64px;
   font-family: var(--font-mono);
 }
 
+/* Second, inner moulding line. Flat, no shadow. */
+.phone-shell::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #1f1f1f;
+  border-radius: 42px 42px 58px 58px;
+  pointer-events: none;
+}
+
+.phone-shell__earpiece {
+  width: 72px;
+  height: 8px;
+  background: #050505;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+}
+
+/* Sound switch, level with the earpiece. */
+.phone-shell__toolbar {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  z-index: 1;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: transparent;
+  color: #b3b3b3;
+  border: 0;
+  border-radius: 22px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound-toggle[aria-pressed='true'] {
+  color: var(--color-text);
+}
+
+.sound-toggle:focus-visible,
+.hood__toggle:focus-visible {
+  outline: 3px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+/* Thick frame with the screen recessed: dark top/left edges, light bottom/right edges. */
 .phone-shell__bezel {
   box-sizing: border-box;
   width: 100%;
-  padding: 12px;
+  padding: 16px;
   background: #050505;
-  border: 2px solid #2a2a2a;
-  border-radius: 8px;
+  border: 4px solid;
+  border-color: #000000 #3d3d3d #3d3d3d #000000;
+  border-radius: 14px;
+}
+
+/* Engraved name plate under the screen. */
+.phone-shell__plate {
+  padding: 2px 14px;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #3d3d3d;
+  color: #8f8f8f;
+  font-size: 11px;
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
+  user-select: none;
+}
+
+/* Keep the keypad above the moulding line. */
+.phone-shell > .keypad {
+  position: relative;
+  margin-top: 4px;
 }
 
 /* ---------- LCD ---------- */
@@ -195,7 +330,7 @@ body {
 }
 
 .lcd-screen__hint {
-  opacity: 0.55;
+  opacity: 0.75;
 }
 
 .lcd-screen__input {
@@ -233,24 +368,83 @@ body {
   width: 100%;
 }
 
+/* Pill-shaped keys: big digit, small letters underneath. */
 .keypad__key {
   box-sizing: border-box;
-  min-height: 44px;
-  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 52px;
+  padding: 4px 0;
   background: var(--color-key);
   color: var(--color-text);
-  border: 1px solid #3a3a3a;
-  border-radius: 6px;
+  border: 1px solid #6e6e6e;
+  border-radius: 26px;
   font-family: var(--font-mono);
-  font-size: 18px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.keypad__key:focus-visible {
-  outline: 2px solid var(--color-border);
-  outline-offset: 2px;
+.keypad__digit {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.keypad__letters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 10px;
+  color: #b3b3b3;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+}
+
+/* The space mark printed under 0: a small open box, as on real keypads. */
+.keypad__space {
+  display: block;
+  width: 10px;
+  height: 4px;
+  border: 1.5px solid #b3b3b3;
+  border-top: 0;
+}
+
+/* Call / End: handset icon plus the word. */
+.keypad__key--call,
+.keypad__key--end {
+  flex-direction: row;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.keypad__icon {
+  flex: none;
+}
+
+.keypad__word {
+  line-height: 1;
+}
+
+/* Visible focus on every key and link: a ring that stands off the phone body. */
+.keypad__key:focus-visible,
+.app a:focus-visible {
+  outline: 3px solid var(--color-border);
+  outline-offset: 3px;
+}
+
+.keypad__key--pressed .keypad__letters,
+.keypad__key:active .keypad__letters {
+  color: var(--color-key-pressed-text);
+}
+
+.keypad__key--pressed .keypad__space,
+.keypad__key:active .keypad__space {
+  border-color: var(--color-key-pressed-text);
 }
 
 .keypad__key--pressed,
@@ -302,7 +496,7 @@ body {
 
 /* Boot step 1 (first 500 ms): dead screen, dim and static. */
 .boot-screen__no-signal {
-  opacity: 0.45;
+  opacity: 0.75;
   text-shadow: none;
 }
 
@@ -370,9 +564,21 @@ body {
     font-size: 13px;
   }
 
+  .app__facts {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .app__fact {
+    font-size: 12px;
+  }
+
   /* In the column layout a flex-basis would size the panel's height. */
-  .simulator > .help-panel {
+  .simulator > .simulator__side {
     flex: none;
+    gap: 0;
   }
 
   .simulator {
@@ -392,15 +598,34 @@ body {
     min-height: 100dvh;
     margin: 0;
     justify-content: space-between;
+    padding: 20px 16px 24px;
     border-radius: 0;
     border-left: 0;
     border-right: 0;
+  }
+
+  .phone-shell::before {
+    display: none;
   }
 
   /* The 20x10 LCD grid keeps its size; the bezel centres it. */
   .phone-shell__bezel {
     width: auto;
     max-width: 100%;
+    padding: 12px;
+  }
+
+  .phone-shell > .keypad {
+    max-width: 420px;
+  }
+
+  .phone-shell__toolbar {
+    top: 8px;
+    right: 8px;
+  }
+
+  .app__footer {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 
   .keypad {
@@ -410,11 +635,13 @@ body {
   /* Each key is at least 44x44 CSS pixels. */
   .keypad__key {
     min-width: 44px;
-    min-height: 52px;
+    min-height: 58px;
+    border-radius: 29px;
   }
 
-  /* Help panel stacks below the phone at full width. */
-  .help-panel {
+  /* Help panel and protocol panel stack below the phone at full width. */
+  .help-panel,
+  .hood {
     max-width: none;
     border-left: 0;
     border-right: 0;

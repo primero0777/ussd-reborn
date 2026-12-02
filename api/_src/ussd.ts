@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleUssdAsync, type Deps } from 'ussd-core';
 import { makeGeminiAiFromEnv } from './gemini-client';
 import { parseGatewayRequest } from './parse-request';
-import { formatGatewayResponse, type GatewayHttpResponse } from './respond-format';
+import { formatGatewayResponse, type GatewayHttpResponse, type UssdSource } from './respond-format';
 
 export type GatewayInput = {
   method: string | undefined;
@@ -39,9 +39,19 @@ export async function handleGatewayRequest(
 
   // Only `text` reaches the Core; sessionId, serviceCode and phoneNumber are ignored.
   const { text } = parsed;
-  return formatGatewayResponse(
-    await handleUssdAsync({ text }, deps ?? { ai: makeGeminiAiFromEnv(), onFallback: logFallback }),
+  const base = deps ?? { ai: makeGeminiAiFromEnv(), onFallback: logFallback };
+  let source: UssdSource = 'core';
+  const result = await handleUssdAsync(
+    { text },
+    {
+      ...base,
+      onSource: (s) => {
+        source = s;
+        base.onSource?.(s);
+      },
+    },
   );
+  return formatGatewayResponse(result, source);
 }
 
 /** Returns the raw request body, whether or not Vercel already parsed it. */

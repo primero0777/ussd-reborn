@@ -6,6 +6,10 @@ import type { KeyId, KeyToken } from './Keypad';
 import { LcdScreen } from './LcdScreen';
 import { HelpPanel } from './HelpPanel';
 import { PhoneShell } from './PhoneShell';
+import { SoundToggle } from './SoundToggle';
+import { UnderTheHood } from './UnderTheHood';
+import { useSoundPreference } from '../hooks/useSoundPreference';
+import { playDtmf, unlockAudio } from '../lib/dtmf';
 import type { DemoScript } from '../lib/demo-scripts';
 
 const STEP_DELAY_MS = 150;
@@ -22,6 +26,7 @@ export const IDLE_HINT = 'Composez *369#';
 
 export function UssdSession() {
   const session = useUssdSession();
+  const { soundOn, soundRef, toggleSound } = useSoundPreference();
   const [booting, setBooting] = useState(() => !bootShown);
   const [physicalKey, setPhysicalKey] = useState<KeyId | null>(null);
 
@@ -39,6 +44,13 @@ export function UssdSession() {
       unmountedRef.current = true;
     };
   }, []);
+
+  /** Key tone, when the user turned sound on. */
+  const tone = (token: KeyToken) => {
+    if (soundRef.current) playDtmf(token);
+  };
+  const toneRef = useRef(tone);
+  toneRef.current = tone;
 
   /** Resolves once no request is in flight (Loading_State is over). */
   const waitWhileLoading = async () => {
@@ -59,8 +71,10 @@ export function UssdSession() {
         await sleep(STEP_DELAY_MS);
         const s = sessionRef.current;
         // Same handlers the Keypad uses (Req 15.11).
-        if (step.kind === 'key') s.pressKey(step.token);
-        else if (step.kind === 'text') s.pressKey(step.char);
+        if (step.kind === 'key') {
+          toneRef.current(step.token);
+          s.pressKey(step.token);
+        } else if (step.kind === 'text') s.pressKey(step.char);
         else s.call();
         await waitWhileLoading(); // next step only after the request finishes
       }
@@ -86,7 +100,10 @@ export function UssdSession() {
 
       if (KEYPAD_KEY.test(e.key) || aiFreeText) {
         e.preventDefault();
-        if (KEYPAD_KEY.test(e.key)) setPhysicalKey(e.key as KeyToken);
+        if (KEYPAD_KEY.test(e.key)) {
+          setPhysicalKey(e.key as KeyToken);
+          toneRef.current(e.key as KeyToken);
+        }
         s.pressKey(e.key);
       } else if (e.key === 'Enter') {
         e.preventDefault();
@@ -124,20 +141,38 @@ export function UssdSession() {
         : '';
 
   return (
-    <PhoneShell aside={<HelpPanel onRun={(script) => void runDemo(script)} />}>
-      <div className="ussd-session">
-        {booting ? (
+    <PhoneShell
+      toolbar={
+        <SoundToggle
+          soundOn={soundOn}
+          onToggle={() => {
+            if (toggleSound()) unlockAudio();
+          }}
+        />
+      }
+      aside={
+        <div className="simulator__side">
+          <HelpPanel onRun={(script) => void runDemo(script)} />
+          <UnderTheHood trace={session.trace} />
+        </div>
+      }
+      screen={
+        booting ? (
           // Same screen box as LcdScreen, so the boot text gets the glow and scanlines.
           <div className="lcd-screen lcd-screen--boot">
             <BootScreen onDone={finishBoot} />
           </div>
         ) : (
-          <LcdScreen body={body} input={input} hint={hint} />
-        )}
+          <LcdScreen body={body} input={input} hint={hint} loading={session.phase === 'loading'} />
+        )
+      }
+      keypad={
         <Keypad
           externalPressed={physicalKey}
           onKey={(t) => {
-            if (!ignoreInput) session.pressKey(t);
+            if (ignoreInput) return;
+            tone(t);
+            session.pressKey(t);
           }}
           onCall={() => {
             if (!ignoreInput) session.call();
@@ -146,7 +181,6 @@ export function UssdSession() {
             if (!ignoreInput) session.end();
           }}
         />
-      </div>
-    </PhoneShell>
-  );
+      }
+    />  );
 }

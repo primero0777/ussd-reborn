@@ -4,6 +4,30 @@ import { historyBuilder } from '../lib/history-builder';
 
 export type SessionPhase = 'idle' | 'invalid' | 'session' | 'loading' | 'end';
 
+/** Where an answer came from, as reported by the X-Ussd-Source response header. */
+export type TraceSource = 'core' | 'ai' | 'fallback';
+
+/** One request/response exchange, for the Under the Hood panel. */
+export type TraceEntry = {
+  id: number;
+  /** The 	ext field sent to the API. */
+  text: string;
+  /** Raw gateway reply (CON ... / END ...), or a short note when none arrived. */
+  response: string;
+  /** HTTP status, or null when the request never completed. */
+  status: number | null;
+  ms: number;
+  source: TraceSource | null;
+};
+
+/** Newest entries kept per page load; older ones are dropped. */
+export const MAX_TRACE_ENTRIES = 50;
+
+function readSource(res: Response): TraceSource | null {
+  const value = res.headers?.get('X-Ussd-Source');
+  return value === 'core' || value === 'ai' || value === 'fallback' ? value : null;
+}
+
 export type SessionState = {
   phase: SessionPhase;
   dialBuffer: string;
@@ -12,6 +36,8 @@ export type SessionState = {
   serviceCode: string;
   sessionId: string;
   lastBody: string;
+  /** Exchanges of the current session, oldest first. Cleared when a new session is dialled. */
+  trace: TraceEntry[];
 };
 
 export const MAIN_SERVICE_CODE = '*369#';
@@ -20,7 +46,7 @@ export const MOCK_PHONE_NUMBER = '+22890123456';
 export const API_PATH = '/api/ussd';
 
 export const MSG_INVALID_CODE = 'Code MMI invalide.';
-export const MSG_LOADING = 'Patientez...';
+export const MSG_LOADING = 'Exécution du code USSD...';
 export const MSG_NETWORK = 'Erreur réseau. Réessayez.';
 export const MSG_BAD_RESPONSE = 'Réponse invalide.';
 
@@ -34,7 +60,10 @@ const INITIAL: SessionState = {
   serviceCode: '',
   sessionId: '',
   lastBody: '',
+  trace: [],
 };
+
+let nextTraceId = 1;
 
 function newSessionId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -85,6 +114,19 @@ export function useUssdSession(): UssdSessionApi {
   const send = useCallback(
     async (serviceCode: string, sessionId: string, replies: string[]) => {
       update({ phase: 'loading', replies, replyBuffer: '', lastBody: MSG_LOADING });
+      const text = historyBuilder(replies);
+      const startedAt = performance.now();
+      const record = (response: string, status: number | null, source: TraceSource | null) => {
+        const entry: TraceEntry = {
+          id: nextTraceId++,
+          text,
+          response,
+          status,
+          ms: Math.round(performance.now() - startedAt),
+          source,
+        };
+        update({ trace: [...stateRef.current.trace, entry].slice(-MAX_TRACE_ENTRIES) });
+      };
       try {
         const res = await fetch(API_PATH, {
           method: 'POST',
@@ -93,20 +135,24 @@ export function useUssdSession(): UssdSessionApi {
             sessionId,
             serviceCode,
             phoneNumber: MOCK_PHONE_NUMBER,
-            text: historyBuilder(replies),
+            text,
           }).toString(),
         });
         if (!res.ok) {
+          record(`HTTP ${res.status}`, res.status, null);
           update({ phase: 'end', lastBody: MSG_NETWORK });
           return;
         }
-        const parsed = splitPrefix(await res.text());
+        const raw = await res.text();
+        record(raw, res.status, readSource(res));
+        const parsed = splitPrefix(raw);
         if (parsed === null) {
           update({ phase: 'end', lastBody: MSG_BAD_RESPONSE });
           return;
         }
         update({ phase: parsed.type === 'CON' ? 'session' : 'end', lastBody: parsed.body });
       } catch {
+        record('(no response)', null, null);
         update({ phase: 'end', lastBody: MSG_NETWORK });
       }
     },
@@ -143,7 +189,7 @@ export function useUssdSession(): UssdSessionApi {
         if (s.dialBuffer === MAIN_SERVICE_CODE || s.dialBuffer === AI_SERVICE_CODE) {
           const serviceCode = s.dialBuffer;
           const sessionId = newSessionId();
-          update({ serviceCode, sessionId, dialBuffer: '' });
+          update({ serviceCode, sessionId, dialBuffer: '', trace: [] });
           void send(serviceCode, sessionId, serviceCode === AI_SERVICE_CODE ? ['0'] : []);
         } else {
           update({ phase: 'invalid', lastBody: MSG_INVALID_CODE });

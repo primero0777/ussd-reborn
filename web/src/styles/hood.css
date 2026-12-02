@@ -1,0 +1,137 @@
+/* USSD Reborn - "Under the hood" protocol panel. Same palette as the help panel.
+   No shadows, no gradients, no animation. */
+
+.hood {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding: 16px 20px;
+  background: var(--color-body, #0f0f0f);
+  color: var(--color-text, #39ff14);
+  border: 2px solid #2a2a2a;
+  border-radius: 8px;
+  font-family: var(--font-mono, 'Courier New', Courier, monospace);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hood__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hood__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hood__toggle {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--color-key, #1c1c1c);
+  color: var(--color-text, #39ff14);
+  border: 1px solid #6e6e6e;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hood__body {
+  margin-top: 12px;
+}
+
+.hood__body[hidden] {
+  display: none;
+}
+
+.hood__empty {
+  margin: 0;
+  color: #d0d0d0;
+}
+
+.hood__empty code {
+  padding: 0 4px;
+  background: var(--color-screen, #1a2e1a);
+  color: var(--color-text, #39ff14);
+  font-family: inherit;
+}
+
+.hood__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.hood__entry {
+  padding: 8px 10px;
+  background: #151515;
+  border-left: 2px solid var(--color-text, #39ff14);
+}
+
+.hood__line {
+  display: flex;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.hood__line--request {
+  color: #d0d0d0;
+}
+
+.hood__line--response {
+  margin-top: 4px;
+}
+
+.hood__arrow {
+  flex: none;
+  width: 1ch;
+}
+
+.hood__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: #b3b3b3;
+}
+
+.hood__badge {
+  padding: 0 6px;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.hood__badge--ai {
+  background: var(--color-text, #39ff14);
+  border-color: var(--color-text, #39ff14);
+  color: #0f0f0f;
+}
+
+.hood__badge--fallback {
+  border-color: #ffb000;
+  color: #ffb000;
+}
+
+@media (max-width: 599px) {
+  .hood {
+    max-width: none;
+  }
+}

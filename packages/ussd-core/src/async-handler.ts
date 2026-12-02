@@ -19,6 +19,7 @@ function containsTransferSuccess(text: string): boolean {
 
 function fallback(question: string, deps: Deps, reason: string): string {
   try {
+    deps.onSource?.('fallback');
     deps.onFallback?.(reason);
   } catch {
     // A failing observer must not change the answer.
@@ -52,6 +53,11 @@ async function resolveAnswer(question: string, deps: Deps): Promise<string> {
   const sanitized = sanitize(raw);
   if (sanitized === '') return fallback(question, deps, 'empty');
   if (containsTransferSuccess(sanitized)) return fallback(question, deps, 'rejected');
+  try {
+    deps.onSource?.('ai');
+  } catch {
+    // A failing observer must not change the answer.
+  }
   return sanitized;
 }
 

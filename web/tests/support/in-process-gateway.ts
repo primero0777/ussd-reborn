@@ -39,6 +39,7 @@ export function installInProcessGateway(): SentRequest[] {
       return {
         ok: res.status >= 200 && res.status < 300,
         status: res.status,
+        headers: new Headers(res.headers),
         text: async () => res.body,
       } as unknown as Response;
     }),

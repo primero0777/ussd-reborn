@@ -30,7 +30,7 @@ Selecting `0` from the root menu enters the AI mode stub. The user is prompted f
 ## Tone and aesthetic
 Halloween / resurrection theme. The boot screen shows `PAS DE SIGNAL...` for half a second, then `LINK RESTORED` flickering in phosphor green like an old screen powering back on. The UI evokes a battered Nokia-era phone, not a modern smartphone. Delight lives in the fidelity of the simulation, not in animations or gradients.
 
-No shadows or gradients, with exactly two visual exceptions, both on the LcdScreen only: a light phosphor glow (green `text-shadow`) on its text, and subtle static CRT scanlines over the screen. The only animations are the cursor blink and the boot sequence, and both are disabled when the user asks for reduced motion (see `tech.md`, Styling).
+No shadows or gradients, with exactly two visual exceptions, both on the LcdScreen only: a light phosphor glow (green `text-shadow`) on its text, and subtle static CRT scanlines over the screen. The only animations are the cursor blink, the loading dots and the boot sequence, and all are disabled when the user asks for reduced motion (see `tech.md`, Styling).
 
 ## Success criteria
 1. A user can complete a full balance check, money transfer (with confirmation), bus schedule lookup, and pharmacy lookup from the browser without reading any documentation.

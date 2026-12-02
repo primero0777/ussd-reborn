@@ -19,4 +19,6 @@ export type Deps = {
   timeoutMs?: number;
   /** Called when the fallback answer replaces the AI one. Reason: missing-key, timeout, empty, rejected, or the AI error's eason (e.g. http-503). Never receives the question. */
   onFallback?: (reason: string) => void;
+  /** Called once per AI-mode question with where the answer came from. Never receives the question. */
+  onSource?: (source: 'ai' | 'fallback') => void;
 };

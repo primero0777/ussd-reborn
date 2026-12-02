@@ -60,6 +60,7 @@ export function UssdSession() {
         const s = sessionRef.current;
         // Same handlers the Keypad uses (Req 15.11).
         if (step.kind === 'key') s.pressKey(step.token);
+        else if (step.kind === 'text') s.pressKey(step.char);
         else s.call();
         await waitWhileLoading(); // next step only after the request finishes
       }

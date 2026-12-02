@@ -1,17 +1,20 @@
 // Feature: phone-simulator, Requirement 14: AI stub flow, in-process, real Core.
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { handleUssd } from 'ussd-core';
+import { handleUssd, handleUssdAsync } from 'ussd-core';
 import { AI_SERVICE_CODE, useUssdSession } from '../src/hooks/useUssdSession';
 import { installInProcessGateway, typeAndCall, type SentRequest } from './support/in-process-gateway';
 
 let sent: SentRequest[];
 
 beforeEach(() => {
+  // No real key: the gateway must take the deterministic fallback path.
+  vi.stubEnv('GEMINI_API_KEY', '');
   sent = installInProcessGateway();
 });
 
 afterEach(() => {
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
 
@@ -35,7 +38,7 @@ describe('AI stub flow through the real API handler and Core', () => {
     expect(sent).toHaveLength(2);
     expect(sent[1].fields.text).toBe(`0*${reply}`);
     expect(sent[1].fields.sessionId).toBe(sent[0].fields.sessionId);
-    const answer = handleUssd({ text: `0*${reply}` });
+    const answer = await handleUssdAsync({ text: `0*${reply}` }, {});
     expect(answer.type).toBe('END');
     expect(hook.result.current.lastBody).toBe(answer.body);
     expect(hook.result.current.phase).toBe('end');

@@ -1,0 +1,606 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for sanitizer idempotence in `packages/ussd-core/tests/sanitizer.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796227544559
+    },
+    "3.4 Write property test for fallback determinism in `packages/ussd-core/tests/fallback-matcher.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796227550205
+    },
+    "6.1 Write property test for safe END responses in `packages/ussd-core/tests/ai-safety.property.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796227807376
+    },
+    "6.3 Write property test for failure modes in the same file": {
+      "status": "passed",
+      "lastRunTimestamp": 1796227878632
+    },
+    "6.4 Write property test for delegation in the same file": {
+      "status": "passed",
+      "lastRunTimestamp": 1796227923324
+    }
+  },
+  "executionHistory": {
+    "1.1 Add `AiFunction` and `Deps` to `packages/ussd-core/src/types.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227361751
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227370879
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227393748
+      }
+    ],
+    "1.2 Create `packages/ussd-core/src/ai/gsm.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227361889
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227396750
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227434647
+      }
+    ],
+    "2.1 Create `packages/ussd-core/src/ai/sanitizer.ts` exporting `sanitize(raw: string): string`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362016
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227439280
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227488933
+      }
+    ],
+    "2.2 Write unit tests in `packages/ussd-core/tests/sanitizer.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362163
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227495125
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227622115
+      }
+    ],
+    "2.3 Write property test for sanitizer idempotence in `packages/ussd-core/tests/sanitizer.property.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362311
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227495295
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227622879
+      }
+    ],
+    "3.1 Create `packages/ussd-core/src/ai/fallback-matcher.ts` exporting `matchFallback(question: string): string`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362429
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227439599
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227489697
+      }
+    ],
+    "3.2 Write unit tests in `packages/ussd-core/tests/fallback-matcher.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362591
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227495597
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227623357
+      }
+    ],
+    "3.3 Write unit tests for plurals and keyword sets in `packages/ussd-core/tests/fallback-matcher.plurals.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362728
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227496465
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227624188
+      }
+    ],
+    "3.4 Write property test for fallback determinism in `packages/ussd-core/tests/fallback-matcher.property.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227362876
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227497111
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227625007
+      }
+    ],
+    "4.1 Create `packages/ussd-core/src/ai/prompt-builder.ts` exporting `buildPrompt(question: string): string`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363029
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227439877
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227490458
+      }
+    ],
+    "5.1 Create `packages/ussd-core/src/async-handler.ts` exporting `handleUssdAsync(req, deps)`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363225
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227629553
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227685716
+      }
+    ],
+    "5.2 Update `packages/ussd-core/src/index.ts` exports": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363363
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227688882
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227731854
+      }
+    ],
+    "6.1 Write property test for safe END responses in `packages/ussd-core/tests/ai-safety.property.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363507
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227736239
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227816569
+      }
+    ],
+    "6.2 Write property test for transfer text unreachable in the same file": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363624
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227816957
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227849678
+      }
+    ],
+    "6.3 Write property test for failure modes in the same file": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363720
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227849970
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227888097
+      }
+    ],
+    "6.4 Write property test for delegation in the same file": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363841
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227887767
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227931325
+      }
+    ],
+    "7. Checkpoint - Core complete": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227363961
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227934292
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227966258
+      }
+    ],
+    "8.1 Create `api/_src/system-prompt.ts` exporting `SYSTEM_PROMPT`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227364105
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227969987
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228012688
+      }
+    ],
+    "8.2 Create `api/_src/gemini-client.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227364292
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228015836
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228177250
+      }
+    ],
+    "8.4 Write tests in `api/tests/gemini-client.test.ts` with stubbed `fetch`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227364576
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228180718
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228323576
+      }
+    ],
+    "8.5 Update `api/_src/ussd.ts` to use the async handler": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227364846
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228181490
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228323863
+      }
+    ],
+    "9.1 Update `web/vite-plugin-ussd-dev.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227364977
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228335915
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228387065
+      }
+    ],
+    "9.2 Verify `.gitignore` excludes `.env*` and that no tracked file contains a real key": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365091
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228336065
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228388299
+      }
+    ],
+    "10.1 Confirm `web/vite.api.config.ts` bundles `async-handler`, the Gemini client and the system prompt into `api/_build/ussd.mjs` with only Node built-ins external": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365191
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228336323
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228388596
+      }
+    ],
+    "10.2 Extend `scripts/smoke-api.mjs` with a `0*envoyer` POST (no `GEMINI_API_KEY`)": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365273
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228337353
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228389463
+      }
+    ],
+    "11.1 Update `web/src/lib/demo-scripts.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365363
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228337548
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228389907
+      }
+    ],
+    "11.2 Update the `runDemo` loop in `web/src/components/UssdSession.tsx`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365463
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228395666
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228425243
+      }
+    ],
+    "11.4 Update `web/tests/support/in-process-gateway.ts` to `await` the async `handleGatewayRequest` before building the fake `Response`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365564
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228395535
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228426370
+      }
+    ],
+    "11.5 Update the second assertion of `web/tests/ai-stub-flow.integration.test.ts`": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365666
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228426521
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228476382
+      }
+    ],
+    "12. Final checkpoint - all gates": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227365828
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228476648
+      },
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228531488
+      }
+    ],
+    "1. Core types and GSM table": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227435005
+      }
+    ],
+    "4. Prompt builder": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227490552
+      }
+    ],
+    "2. Sanitizer": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227622992
+      }
+    ],
+    "3. Fallback matcher": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227625134
+      }
+    ],
+    "5. Async handler and exports": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227731988
+      }
+    ],
+    "6. Property tests for the AI path (Requirement 11, mandatory)": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796227931459
+      }
+    ],
+    "8. API layer: system prompt, Gemini client, wiring": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228323950
+      }
+    ],
+    "9. Dev middleware and secrets hygiene": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228388402
+      }
+    ],
+    "10. Bundle and smoke test": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228389576
+      }
+    ],
+    "11. Simulator demo script and existing test updates": [
+      {
+        "executionId": "fa2ef13f-6057-44f2-9eb3-d9ee69a40b31",
+        "chatSessionId": "sess_90b9487b-6a31-4bba-925e-c4ff0682f208",
+        "timestamp": 1796228476496
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { handleUssd } from 'ussd-core';
+import { handleUssdAsync, type Deps } from 'ussd-core';
+import { makeGeminiAiFromEnv } from './gemini-client';
 import { parseGatewayRequest } from './parse-request';
 import { formatGatewayResponse, type GatewayHttpResponse } from './respond-format';
 
@@ -19,7 +20,10 @@ function plainText(status: number, body: string): GatewayHttpResponse {
  * Framework-free core of the endpoint. Pure and stateless, so tests and the
  * Vite dev middleware can call it in-process.
  */
-export function handleGatewayRequest(input: GatewayInput): GatewayHttpResponse {
+export async function handleGatewayRequest(
+  input: GatewayInput,
+  deps?: Deps,
+): Promise<GatewayHttpResponse> {
   if (input.method !== 'POST') {
     return { status: 405, headers: { Allow: 'POST' }, body: '' };
   }
@@ -30,7 +34,9 @@ export function handleGatewayRequest(input: GatewayInput): GatewayHttpResponse {
 
   // Only `text` reaches the Core; sessionId, serviceCode and phoneNumber are ignored.
   const { text } = parsed;
-  return formatGatewayResponse(handleUssd({ text }));
+  return formatGatewayResponse(
+    await handleUssdAsync({ text }, deps ?? { ai: makeGeminiAiFromEnv() }),
+  );
 }
 
 /** Returns the raw request body, whether or not Vercel already parsed it. */
@@ -54,7 +60,7 @@ async function readBody(req: VercelRequest): Promise<string> {
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rawBody = req.method === 'POST' ? await readBody(req) : '';
-  const { status, headers, body } = handleGatewayRequest({
+  const { status, headers, body } = await handleGatewayRequest({
     method: req.method,
     contentType: req.headers['content-type'],
     rawBody,

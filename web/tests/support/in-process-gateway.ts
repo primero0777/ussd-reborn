@@ -24,7 +24,7 @@ export function installInProcessGateway(): SentRequest[] {
     vi.fn(async (input: string | URL, init?: RequestInit) => {
       const rawBody = String(init?.body ?? '');
       const headers = (init?.headers ?? {}) as Record<string, string>;
-      const res = handleGatewayRequest({
+      const res = await handleGatewayRequest({
         method: init?.method,
         contentType: headers['Content-Type'],
         rawBody,

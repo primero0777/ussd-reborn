@@ -1,16 +1,9 @@
-import { router } from './router';
-import type { UssdRequest, UssdResponse } from './types';
+export { handleUssd } from './handle-ussd';
+export { handleUssdAsync } from './async-handler';
 
-export type { UssdRequest, UssdResponse } from './types';
+export type { UssdRequest, UssdResponse, AiFunction, Deps } from './types';
 
-/**
- * Public entry point of the USSD engine. Never throws: any internal error
- * (including a response exceeding 182 chars) yields a generic END response.
- */
-export function handleUssd(req: UssdRequest): UssdResponse {
-  try {
-    return router(req.text);
-  } catch {
-    return { type: 'END', body: 'Erreur technique. Réessayez.' };
-  }
-}
+export { BUS_ROUTES } from './data/bus-schedules';
+export type { BusRoute } from './data/bus-schedules';
+export { PHARMACIES } from './data/pharmacies';
+export type { Pharmacy, CityPharmacies } from './data/pharmacies';

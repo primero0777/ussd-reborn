@@ -47,4 +47,11 @@ const confirmed = await call(
 );
 assert.match(confirmed.body, /^END .*confirmé/);
 
+// AI mode without a Gemini key must fall back to the static French message.
+delete process.env.GEMINI_API_KEY;
+const ai = await call('POST', form, 'sessionId=s&serviceCode=*369%23&phoneNumber=90123456&text=0*envoyer');
+assert.equal(ai.statusCode, 200);
+assert.match(ai.body, /^END /);
+assert.ok(ai.body.includes('*369# puis 2'), `unexpected AI fallback: ${ai.body}`);
+
 console.log('API smoke test passed: api/ussd.js runs under plain Node ESM.');

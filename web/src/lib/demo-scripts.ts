@@ -1,7 +1,10 @@
 import type { KeyToken } from '../components/Keypad';
 
 /** One simulated input: a Keypad key press, or a press of Call. */
-export type DemoStep = { kind: 'key'; token: KeyToken } | { kind: 'call' };
+export type DemoStep =
+  | { kind: 'key'; token: KeyToken }
+  | { kind: 'text'; char: string }
+  | { kind: 'call' };
 
 export type DemoScript = readonly DemoStep[];
 
@@ -31,6 +34,16 @@ function buildScript(dialCode: string, replies: readonly string[]): DemoScript {
   return [dialCode, ...replies].flatMap(typeAndCall);
 }
 
+const AI_QUESTION = 'Quelle pharmacie est de garde à Kara ?';
+
+/** Dial `*369*0#`, call, type the question one character at a time, call. */
+function buildAiScript(): DemoScript {
+  const steps: DemoStep[] = typeAndCall('*369*0#');
+  for (const char of AI_QUESTION) steps.push({ kind: 'text', char });
+  steps.push({ kind: 'call' });
+  return steps;
+}
+
 export const DEMO_SCRIPTS: readonly DemoDefinition[] = [
   { id: 'balance', label: 'Check balance', script: buildScript('*369#', ['1']) },
   {
@@ -39,5 +52,5 @@ export const DEMO_SCRIPTS: readonly DemoDefinition[] = [
     script: buildScript('*369#', ['2', '70123456', '5000', '1']),
   },
   { id: 'bus', label: 'Bus to Kara', script: buildScript('*369#', ['3', '1']) },
-  { id: 'ai', label: 'AI mode', script: buildScript('*369*0#', []) },
+  { id: 'ai', label: 'AI mode', script: buildAiScript() },
 ];

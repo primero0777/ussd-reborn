@@ -214,3 +214,64 @@ body {
     transform: translateX(0);
   }
 }
+
+/* ---------- Mobile_Viewport (< 600px) ---------- */
+
+/* Taps behave like clicks: no double-tap zoom delay, no separate touch handlers. */
+.keypad__key,
+.help-panel__demo {
+  touch-action: manipulation;
+}
+
+@media (max-width: 599px) {
+  .simulator {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Shell fills the viewport width and height. */
+  .phone-shell {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    justify-content: space-between;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  /* The 20x10 LCD grid keeps its size; the bezel centres it. */
+  .phone-shell__bezel {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .keypad {
+    gap: 10px;
+  }
+
+  /* Each key is at least 44x44 CSS pixels. */
+  .keypad__key {
+    min-width: 44px;
+    min-height: 52px;
+  }
+
+  /* Help panel stacks below the phone at full width. */
+  .help-panel {
+    max-width: none;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+
+  .help-panel__demo {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

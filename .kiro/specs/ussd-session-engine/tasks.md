@@ -15,57 +15,57 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
   - [x] 1.3 Create `packages/ussd-core/vitest.config.ts` enabling globals and pointing include to `tests/**/*.test.ts`
     - _Requirements: 12.6_
 
-- [ ] 2. Define canonical types in `src/types.ts`
-  - [ ] 2.1 Create `packages/ussd-core/src/types.ts` exporting `UssdRequest` (`{ text: string }`) and `UssdResponse` (`{ type: 'CON' | 'END'; body: string }`)
+- [x] 2. Define canonical types in `src/types.ts`
+  - [x] 2.1 Create `packages/ussd-core/src/types.ts` exporting `UssdRequest` (`{ text: string }`) and `UssdResponse` (`{ type: 'CON' | 'END'; body: string }`)
     - These are the only definitions; no other file in the monorepo may duplicate them
     - _Requirements: 11.1, 11.3_
 
-- [ ] 3. Implement `src/respond.ts` — the 182-char enforcement point
-  - [ ] 3.1 Create `packages/ussd-core/src/respond.ts` exporting `RespondFn` type and `respond(type, body)` function
+- [x] 3. Implement `src/respond.ts` — the 182-char enforcement point
+  - [x] 3.1 Create `packages/ussd-core/src/respond.ts` exporting `RespondFn` type and `respond(type, body)` function
     - Import only from `./types`; no other imports
     - Throw `Error` when `` `${type} ${body}`.length > 182 ``; otherwise return `{ type, body }`
     - _Requirements: 2.3, 2.4_
 
-- [ ] 4. Implement `src/format.ts` and its unit tests
-  - [ ] 4.1 Create `packages/ussd-core/src/format.ts` exporting `formatFcfa(amount: number): string`
+- [x] 4. Implement `src/format.ts` and its unit tests
+  - [x] 4.1 Create `packages/ussd-core/src/format.ts` exporting `formatFcfa(amount: number): string`
     - Use ASCII space (U+0020) as thousands separator via regex `/\B(?=(\d{3})+(?!\d))/g`
     - Do NOT use `Intl.NumberFormat` or any locale-sensitive API
     - Apply `Math.trunc` before formatting
     - _Requirements: 2.2 (GSM 7-bit safe output)_
-  - [ ] 4.2 Create `packages/ussd-core/tests/format.test.ts` with unit tests
+  - [x] 4.2 Create `packages/ussd-core/tests/format.test.ts` with unit tests
     - `formatFcfa(25000)` returns `"25 000 FCFA"`
     - `formatFcfa(1000)` returns `"1 000 FCFA"`
     - `formatFcfa(500)` returns `"500 FCFA"`
     - `formatFcfa(0)` returns `"0 FCFA"`
     - _Requirements: 2.2_
 
-- [ ] 5. Create mock data files
-  - [ ] 5.1 Create `packages/ussd-core/src/data/accounts.ts` exporting `MOCK_ACCOUNT = { balance: 25_000 }`
+- [x] 5. Create mock data files
+  - [x] 5.1 Create `packages/ussd-core/src/data/accounts.ts` exporting `MOCK_ACCOUNT = { balance: 25_000 }`
     - _Requirements: 5.3, 10.1_
-  - [ ] 5.2 Create `packages/ussd-core/src/data/bus-schedules.ts` exporting `BUS_ROUTES: BusRoute[]` with routes `id: '1'` (Lomé – Kara, 06:00/09:00/14:00) and `id: '2'` (Lomé – Kpalimé, 07:30/11:00/16:00); also export the `BusRoute` type
+  - [x] 5.2 Create `packages/ussd-core/src/data/bus-schedules.ts` exporting `BUS_ROUTES: BusRoute[]` with routes `id: '1'` (Lomé - Kara, 06:00/09:00/14:00) and `id: '2'` (Lomé - Kpalimé, 07:30/11:00/16:00); also export the `BusRoute` type
     - _Requirements: 7.4, 10.2_
-  - [ ] 5.3 Create `packages/ussd-core/src/data/pharmacies.ts` exporting `PHARMACIES: CityPharmacies[]` with cities Lomé (`id: '1'`), Kara (`id: '2'`), Kpalimé (`id: '3'`) each with one pharmacy; also export `Pharmacy` and `CityPharmacies` types
+  - [x] 5.3 Create `packages/ussd-core/src/data/pharmacies.ts` exporting `PHARMACIES: CityPharmacies[]` with cities Lomé (`id: '1'`), Kara (`id: '2'`), Kpalimé (`id: '3'`) each with one pharmacy; also export `Pharmacy` and `CityPharmacies` types
     - _Requirements: 8.4, 10.3_
 
-- [ ] 6. Implement `src/index.ts` — the public export surface and no-throw boundary
-  - [ ] 6.1 Create `packages/ussd-core/src/index.ts` exporting `handleUssd(req: UssdRequest): UssdResponse`
+- [x] 6. Implement `src/index.ts` — the public export surface and no-throw boundary
+  - [x] 6.1 Create `packages/ussd-core/src/index.ts` exporting `handleUssd(req: UssdRequest): UssdResponse`
     - Wrap a call to `router(req.text)` in try/catch; on any catch return `{ type: 'END', body: 'Erreur technique. Réessayez.' }`
     - Re-export `UssdRequest` and `UssdResponse` from `./types`
     - Import `router` from `./router` — initially a stub that throws, replaced in task 7
     - _Requirements: 1.1, 1.4, 1.5, 2.4, 11.2_
 
-- [ ] 7. Implement `src/router.ts` — segment parsing, depth guard, dispatch, and main menu
-  - [ ] 7.1 Create `packages/ussd-core/src/router.ts` with `router(text: string): UssdResponse`
+- [x] 7. Implement `src/router.ts` — segment parsing, depth guard, dispatch, and main menu
+  - [x] 7.1 Create `packages/ussd-core/src/router.ts` with `router(text: string): UssdResponse`
     - Split `text` on `'*'` to produce `segments[]`; `root = segments[0]`
     - Define `MAX_DEPTH`: `'': 1`, `'0': 2`, `'1': 1`, `'2': 4`, `'3': 2`, `'4': 2`
     - Apply segment count guard before dispatch: if `MAX_DEPTH[root] !== undefined && segments.length > MAX_DEPTH[root]` return `respond('END', 'Choix invalide.')`
     - Dispatch to `mainMenu`, `balance`, `transfer`, `bus`, `pharmacy`, `aiStub` or return `respond('END', 'Choix invalide.')`
     - Import `respond` from `./respond`; pass it into each handler as `RespondFn`
     - _Requirements: 3.1, 3.2, 3.3, 4.1, 4.2, 4.3_
-  - [ ] 7.2 Inline `mainMenu` function in `router.ts` returning the CON root menu (all five options: `1. Solde`, `2. Envoyer`, `3. Horaires bus`, `4. Pharmacies`, `0. Assistant IA`)
+  - [x] 7.2 Inline `mainMenu` function in `router.ts` returning the CON root menu (all five options: `1. Solde`, `2. Envoyer`, `3. Horaires bus`, `4. Pharmacies`, `0. Assistant IA`)
     - Use only French text and GSM 7-bit characters (no `→`, no U+202F, no typographic quotes)
     - _Requirements: 3.1, 3.2_
-  - [ ] 7.3 Create `packages/ussd-core/tests/router.test.ts` with unit tests
+  - [x] 7.3 Create `packages/ussd-core/tests/router.test.ts` with unit tests
     - `""` → CON containing all five menu options
     - `"5"` (unrecognised root) → END with French error
     - `"1*5"` → END `'Choix invalide.'` (segment guard fires before balance handler)
@@ -137,9 +137,9 @@ Implement the pure TypeScript `packages/ussd-core` state machine that powers the
     - Use only French text and GSM 7-bit characters
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
   - [ ] 11.2 Create `packages/ussd-core/tests/bus.test.ts` with unit tests
-    - `"3"` → CON, body lists both routes (Lomé – Kara and Lomé – Kpalimé)
-    - `"3*1"` → END, body contains all three Lomé–Kara departure times (06:00, 09:00, 14:00)
-    - `"3*2"` → END, body contains all three Lomé–Kpalimé departure times (07:30, 11:00, 16:00)
+    - `"3"` → CON, body lists both routes (Lomé - Kara and Lomé - Kpalimé)
+    - `"3*1"` → END, body contains all three Lomé - Kara departure times (06:00, 09:00, 14:00)
+    - `"3*2"` → END, body contains all three Lomé - Kpalimé departure times (07:30, 11:00, 16:00)
     - `"3*9"` → END, French error message
     - _Requirements: 7.1, 7.2, 7.3_
 

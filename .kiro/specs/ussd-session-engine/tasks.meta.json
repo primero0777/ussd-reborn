@@ -33,6 +33,180 @@
         "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
         "timestamp": 1796191455354
       }
+    ],
+    "2.1 Create `packages/ussd-core/src/types.ts` exporting `UssdRequest` (`{ text: string }`) and `UssdResponse` (`{ type: 'CON' | 'END'; body: string }`)": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204875497
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204896015
+      }
+    ],
+    "2. Define canonical types in `src/types.ts`": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204896115
+      }
+    ],
+    "3.1 Create `packages/ussd-core/src/respond.ts` exporting `RespondFn` type and `respond(type, body)` function": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204900290
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204928229
+      }
+    ],
+    "3. Implement `src/respond.ts` — the 182-char enforcement point": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204928328
+      }
+    ],
+    "4.1 Create `packages/ussd-core/src/format.ts` exporting `formatFcfa(amount: number): string`": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796204931615
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205200798
+      }
+    ],
+    "4.2 Create `packages/ussd-core/tests/format.test.ts` with unit tests": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205220131
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205279507
+      }
+    ],
+    "4. Implement `src/format.ts` and its unit tests": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205279681
+      }
+    ],
+    "5.1 Create `packages/ussd-core/src/data/accounts.ts` exporting `MOCK_ACCOUNT = { balance: 25_000 }`": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205291150
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205404252
+      }
+    ],
+    "5.2 Create `packages/ussd-core/src/data/bus-schedules.ts` exporting `BUS_ROUTES: BusRoute[]` with routes `id: '1'` (Lomé – Kara, 06:00/09:00/14:00) and `id: '2'` (Lomé – Kpalimé, 07:30/11:00/16:00); also export the `BusRoute` type": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205291316
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205405080
+      }
+    ],
+    "5.3 Create `packages/ussd-core/src/data/pharmacies.ts` exporting `PHARMACIES: CityPharmacies[]` with cities Lomé (`id: '1'`), Kara (`id: '2'`), Kpalimé (`id: '3'`) each with one pharmacy; also export `Pharmacy` and `CityPharmacies` types": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205292386
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205406599
+      }
+    ],
+    "5. Create mock data files": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205406680
+      }
+    ],
+    "6.1 Create `packages/ussd-core/src/index.ts` exporting `handleUssd(req: UssdRequest): UssdResponse`": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205432263
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205697886
+      }
+    ],
+    "6. Implement `src/index.ts` — the public export surface and no-throw boundary": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205697979
+      }
+    ],
+    "7.1 Create `packages/ussd-core/src/router.ts` with `router(text: string): UssdResponse`": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205766268
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205852975
+      }
+    ],
+    "7.2 Inline `mainMenu` function in `router.ts` returning the CON root menu (all five options: `1. Solde`, `2. Envoyer`, `3. Horaires bus`, `4. Pharmacies`, `0. Assistant IA`)": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796205853085
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206043695
+      }
+    ],
+    "7.3 Create `packages/ussd-core/tests/router.test.ts` with unit tests": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206049675
+      },
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206092053
+      }
+    ],
+    "7. Implement `src/router.ts` — segment parsing, depth guard, dispatch, and main menu": [
+      {
+        "executionId": "dd4daddf-bc26-4f2b-84c0-24b769c4a41d",
+        "chatSessionId": "sess_3f005ba1-a3f3-42e8-9979-9b21fcf6d420",
+        "timestamp": 1796206092209
+      }
     ]
   }
 }

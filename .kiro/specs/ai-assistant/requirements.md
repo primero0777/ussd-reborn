@@ -88,10 +88,10 @@ The Simulator keeps its code, with one exception: the "AI mode" Demo_Button of t
 
 #### Acceptance Criteria
 
-1. WHEN the Question contains a transfer keyword (`envoyer`, `envoi`, `transfert`, `transférer`, `virement`, or `envoie`), THE Fallback_Matcher SHALL return `Pour envoyer de l'argent, composez *369# puis 2.`.
-2. WHEN the Question contains a balance keyword (`solde` or `compte`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `1`.
-3. WHEN the Question contains a bus keyword (`bus` or `horaire`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `3`.
-4. WHEN the Question contains a pharmacy keyword (`pharmacie`, `garde`, `médicament`, or `medicament`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `4`.
+1. WHEN the Question contains a transfer keyword (`envoyer`, `envoie`, `envoi`, `envois`, `transfert`, `transferts`, `transférer`, `virement`, or `virements`), THE Fallback_Matcher SHALL return `Pour envoyer de l'argent, composez *369# puis 2.`.
+2. WHEN the Question contains a balance keyword (`solde`, `soldes`, `compte`, or `comptes`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `1`.
+3. WHEN the Question contains a bus keyword (`bus`, `horaire`, or `horaires`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `3`.
+4. WHEN the Question contains a pharmacy keyword (`pharmacie`, `pharmacies`, `garde`, `gardes`, `médicament`, `medicament`, `médicaments`, or `medicaments`), THE Fallback_Matcher SHALL return an answer that tells the user to dial `*369#` then `4`.
 5. WHEN the Question contains no keyword and no City_Name, THE Fallback_Matcher SHALL return a default help message that lists the menu options 1 to 4 and `*369#`.
 6. THE Fallback_Matcher SHALL match keywords case-insensitively and without regard to accents, by comparing each keyword with the Words of the Question.
 7. WHEN the Question matches several Intents, THE Fallback_Matcher SHALL choose the Intent by a fixed priority: transfer, balance, pharmacy, bus.
@@ -103,6 +103,11 @@ The Simulator keeps its code, with one exception: the "AI mode" Demo_Button of t
 13. WHEN the Question is `Quelle pharmacie est de garde à Lomé ?`, THE Fallback_Matcher SHALL return the pharmacy answer that tells the user to dial `*369#` then `4`.
 14. WHEN the Question is `Combien coûte le bus pour Kara ?`, THE Fallback_Matcher SHALL return the bus answer that tells the user to dial `*369#` then `3`.
 15. WHEN the Question is `Je ne peux pas venir car il pleut`, THE Fallback_Matcher SHALL return the default help message.
+16. THE Fallback_Matcher SHALL use exactly the keyword lists of criteria 1 to 4, compared after accent folding and lowercasing, and SHALL NOT derive any other plural or inflected form, so that a plural is matched only when it is listed.
+17. WHEN the Question is `Quels sont les horaires des bus ?`, THE Fallback_Matcher SHALL return the bus answer that tells the user to dial `*369#` then `3`.
+18. WHEN the Question is `Mes virements`, THE Fallback_Matcher SHALL return `Pour envoyer de l'argent, composez *369# puis 2.`.
+19. WHEN the Question is `Mes comptes et les pharmacies de garde`, THE Fallback_Matcher SHALL return the balance answer that tells the user to dial `*369#` then `1`, because balance has priority over pharmacy.
+20. THE keyword lists of criteria 1 to 4 SHALL share no Word between two Intents, so that the priority of criterion 7 applies only to Questions that contain keywords of several Intents.
 
 ### Requirement 5: Failure handling
 
@@ -203,6 +208,6 @@ The Simulator keeps its code, with one exception: the "AI mode" Demo_Button of t
 3. THE Core test suite SHALL include a property that for any Question, when the stub AI_Function rejects, throws, never settles (with a short `timeoutMs`), or resolves with an empty string, the response is `END`, satisfies the Body_Limit, and is not `Erreur technique`.
 4. THE Core test suite SHALL include a property that the Async_Handler returns the Handler result for every `text` that does not start with `0*`.
 5. THE Core test suite SHALL include the Sanitizer idempotence property and the Fallback_Matcher determinism property.
-6. THE Core test suite SHALL include unit examples for each Intent, for the default help message, for the City_Name rule, for the whole-Word rule (`busard` and `soldeur` do not match), for the three Questions of Requirement 4.13 to 4.15, for the extension-character mappings (`[ ] { } €` mapped, `\ ~ ^ |` removed), for a boundary body of exactly 182 characters, and for truncation on a word boundary.
+6. THE Core test suite SHALL include unit examples for each Intent, for the default help message, for the City_Name rule, for the whole-Word rule (`busard` and `soldeur` do not match), for the three Questions of Requirement 4.13 to 4.15, for every plural keyword listed in Requirement 4.1 to 4.4 (one example per keyword, each returning the answer of its Intent), for the plural Questions of Requirement 4.17 to 4.19, for an unlisted form (`Les transfertss` returns the default help message), for the extension-character mappings (`[ ] { } €` mapped, `\ ~ ^ |` removed), for a boundary body of exactly 182 characters, and for truncation on a word boundary.
 7. THE API test suite SHALL test the Gemini_Client with a stubbed `fetch` for the 2xx case, a non-2xx case, an aborted request, and a missing key, and SHALL assert that the key does not appear in any logged output.
 8. THE `pnpm test` command SHALL run all new tests as part of the existing CI gate.

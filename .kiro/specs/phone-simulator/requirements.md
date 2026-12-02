@@ -88,7 +88,7 @@ Neither layer implements menus, routing, validation of transfers, or the 182-cha
 2. THE Keypad SHALL render keys `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `*`, `#`, Call, and End.
 3. THE LcdScreen SHALL render text in a monospace font, in phosphor green (`#39ff14` or a similar green), on a `#1a2e1a` background.
 4. THE LcdScreen SHALL render a blinking cursor at the end of the displayed text.
-5. THE Simulator SHALL use no shadows, no gradients, and no animation other than the cursor blink and the boot sequence.
+5. THE Simulator SHALL use no shadows, no gradients, and no animation other than the cursor blink and the boot sequence, with exactly two visual exceptions limited to the LcdScreen: a light phosphor glow (a green `text-shadow` on LcdScreen text) and a subtle, static CRT scanline overlay on the screen. WHILE the user agent reports `prefers-reduced-motion: reduce`, THE Simulator SHALL run no animation.
 6. THE Simulator SHALL display only French text on the LcdScreen, except for the BootScreen text `LINK RESTORED`. This requirement applies to the LcdScreen only; the Help_Panel is exempt (see Requirement 15).
 
 ### Requirement 5: Boot screen

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-/** "NO SIGNAL..." is shown for this long before "LINK RESTORED". */
+/** "PAS DE SIGNAL..." is shown for this long before "LINK RESTORED". */
 export const NO_SIGNAL_MS = 500;
 
 /** Total boot splash duration. Must stay under 3000 ms (Req 5.5). */
@@ -30,7 +30,7 @@ export function BootScreen({ onDone }: BootScreenProps) {
   return (
     <div className="boot-screen" role="status">
       {step === 'no-signal' ? (
-        <span className="boot-screen__no-signal">NO SIGNAL...</span>
+        <span className="boot-screen__no-signal">PAS DE SIGNAL...</span>
       ) : (
         <span className="boot-screen__text">LINK RESTORED</span>
       )}

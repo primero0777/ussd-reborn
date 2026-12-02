@@ -78,7 +78,7 @@ The frontend **never** implements USSD logic directly. All routing decisions com
   - **Phosphor glow**: a light green `text-shadow` on LcdScreen text (including the boot text).
   - **CRT scanlines**: a subtle, static scanline overlay on the screen (a `repeating-linear-gradient` on a non-interactive pseudo-element is the allowed way to draw it).
   No other `box-shadow`, `text-shadow` or gradient anywhere.
-- No animations beyond the cursor blink and the boot sequence (`NO SIGNAL...` then a flickering `LINK RESTORED`, 3 seconds max in total). The scanlines never move.
+- No animations beyond the cursor blink and the boot sequence (`PAS DE SIGNAL...` then a flickering `LINK RESTORED`, 3 seconds max in total). The scanlines never move.
 - Respect `prefers-reduced-motion: reduce`: disable every animation (cursor blink and boot flicker). The boot texts still appear, statically.
 
 ## Testing

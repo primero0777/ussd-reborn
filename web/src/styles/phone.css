@@ -535,6 +535,61 @@ body {
   }
 }
 
+/* ---------- Desktop: size the phone to the height that is available ---------- */
+
+/* The simulator takes whatever height the header and footer leave and is a size
+   container, so the phone is sized in cqh (the real available height) whatever the
+   header wraps to. Only the vertical gaps of the LCD and the key height stretch;
+   the 20x10 grid, its width and its font never change.
+   166px is the fixed part of the phone (frame, bezel, plate, gaps); the rest is split
+   between the 12 LCD lines and the 5 key rows in the proportion of their full size
+   (25.2px lines, 44px keys). Below ~800px of window height the minimums apply and the
+   page scrolls instead of cutting the phone. */
+@media (min-width: 600px) {
+  .app {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    gap: 12px;
+  }
+
+  .simulator {
+    container-type: size;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 600px;
+    padding-bottom: 12px;
+    --lcd-line-height: clamp(20px, calc(0.0482 * (100cqh - 166px)), 25.2px);
+    --key-height: clamp(36px, calc(0.0842 * (100cqh - 166px)), 44px);
+  }
+
+  /* The simulator is full width now: auto margins would absorb the free space. */
+  .simulator > .phone-shell {
+    margin: 0;
+  }
+
+  .keypad__key {
+    min-height: var(--key-height);
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* The side panels never grow taller than the phone: same formula as the phone itself. */
+  .simulator > .simulator__side {
+    max-height: calc(166px + 12 * var(--lcd-line-height) + 5 * var(--key-height));
+  }
+
+  /* One compact row: the footer must not push the phone out of the window. */
+  .app__footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+    margin-top: 0;
+    padding: 8px 16px;
+  }
+}
 /* ---------- Mobile_Viewport (< 600px) ---------- */
 
 /* Taps behave like clicks: no double-tap zoom delay, no separate touch handlers. */

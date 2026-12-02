@@ -135,3 +135,34 @@
     max-width: none;
   }
 }
+
+/* Desktop: the panel shares the phone's height; only the list scrolls (newest request on top). */
+@media (min-width: 600px) {
+  .simulator__side > .help-panel {
+    flex: none;
+  }
+
+  .simulator__side > .hood {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hood__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .hood__body[hidden] {
+    display: none;
+  }
+
+  .hood__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+}

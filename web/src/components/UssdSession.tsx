@@ -17,6 +17,9 @@ let bootShown = false;
 
 const KEYPAD_KEY = /^[0-9*#]$/;
 
+/** Idle-screen hint, shown while the Dial_Buffer is empty. */
+export const IDLE_HINT = 'Composez *369#';
+
 export function UssdSession() {
   const session = useUssdSession();
   const [booting, setBooting] = useState(() => !bootShown);
@@ -111,6 +114,7 @@ export function UssdSession() {
 
   const ignoreInput = booting;
   const body = session.phase === 'idle' ? '' : session.lastBody;
+  const hint = session.phase === 'idle' && session.dialBuffer === '' ? IDLE_HINT : '';
   const input =
     session.phase === 'idle'
       ? session.dialBuffer
@@ -124,7 +128,7 @@ export function UssdSession() {
         {booting ? (
           <BootScreen onDone={finishBoot} />
         ) : (
-          <LcdScreen body={body} input={input} />
+          <LcdScreen body={body} input={input} hint={hint} />
         )}
         <Keypad
           externalPressed={physicalKey}

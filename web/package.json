@@ -8,6 +8,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build": "tsc --noEmit && vite build",
+    "build:api": "vite build --config vite.api.config.ts",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

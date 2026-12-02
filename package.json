@@ -5,7 +5,8 @@
     "dev": "pnpm --filter web dev",
     "test": "pnpm -r test",
     "test:watch": "pnpm -r --parallel test:watch",
-    "build": "pnpm -r build",
+    "build": "pnpm -r build && pnpm --filter web build:api",
+    "smoke:api": "node scripts/smoke-api.mjs",
     "lint": "pnpm -r lint",
     "check:manifests": "node scripts/check-manifests.mjs"
   },

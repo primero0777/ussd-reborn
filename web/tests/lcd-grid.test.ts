@@ -61,6 +61,14 @@ function enumerateReachableTexts(): string[] {
   return texts;
 }
 
+/**
+ * Numbers in a text, in order. A French-formatted amount ("25 000") is one number;
+ * a hard-wrapped "70123456" would show up as two ("7012", "3456").
+ */
+function numbers(text: string): string[] {
+  return text.match(/\d+(?: \d{3}(?!\d))*/g) ?? [];
+}
+
 describe('LCD grid', () => {
   test('grid constants are 20 columns by 10 lines', () => {
     expect(LCD_COLUMNS).toBe(20);
@@ -83,5 +91,33 @@ describe('LCD grid', () => {
     for (const line of lines) {
       expect(line.length).toBeLessThanOrEqual(LCD_COLUMNS);
     }
+
+    // No number is cut across two lines: the wrapped lines hold exactly the body's numbers.
+    expect(lines.flatMap(numbers)).toEqual(numbers(body));
+
+    // No word that fits on a line is cut.
+    const words = body.split(/\s+/).filter((w) => w !== '' && w.length <= LCD_COLUMNS);
+    for (const word of words) {
+      expect(lines.some((line) => line.includes(word))).toBe(true);
+    }
+
+    // Wrapping only moves line breaks: no character is lost or added.
+    expect(lines.join('').replace(/\s/g, '')).toBe(body.replace(/\s/g, ''));
+  });
+
+  test('the transfer confirmation keeps the recipient number on one line', () => {
+    const { body } = handleUssd({ text: `2*${VALID_NUMBER}*${VALID_AMOUNT}` });
+    const lines = wrap(body, LCD_COLUMNS);
+
+    expect(lines.some((line) => line.includes(VALID_NUMBER))).toBe(true);
+    expect(lines.some((line) => line.includes('5 000 FCFA'))).toBe(true);
+  });
+
+  test('a word longer than 20 characters is the only thing cut', () => {
+    expect(wrap('a'.repeat(25), LCD_COLUMNS)).toEqual(['a'.repeat(20), 'a'.repeat(5)]);
+    expect(wrap('Envoyer 5 000 FCFA à 70123456?', LCD_COLUMNS)).toEqual([
+      'Envoyer 5 000 FCFA à',
+      '70123456?',
+    ]);
   });
 });

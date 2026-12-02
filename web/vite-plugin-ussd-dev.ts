@@ -1,11 +1,11 @@
 import type { IncomingMessage } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
-import type { GatewayInput } from '../api/ussd';
-import type { GatewayHttpResponse } from '../api/respond-format';
+import type { GatewayInput } from '../api/_src/ussd';
+import type { GatewayHttpResponse } from '../api/_src/respond-format';
 
 const API_PATH = '/api/ussd';
-const API_MODULE = fileURLToPath(new URL('../api/ussd.ts', import.meta.url));
+const API_MODULE = fileURLToPath(new URL('../api/_src/ussd.ts', import.meta.url));
 
 type ApiModule = {
   handleGatewayRequest: (input: GatewayInput) => GatewayHttpResponse;
@@ -33,7 +33,7 @@ export function ussdDevPlugin(): Plugin {
         if (pathname !== API_PATH) return next();
 
         try {
-          // ssrLoadModule transpiles the TypeScript sources (api/ and ussd-core) on the fly.
+          // ssrLoadModule transpiles the TypeScript sources (api/_src and ussd-core) on the fly.
           const api = (await server.ssrLoadModule(API_MODULE)) as ApiModule;
           const rawBody = req.method === 'POST' ? await readRawBody(req) : '';
           const { status, headers, body } = api.handleGatewayRequest({

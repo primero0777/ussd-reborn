@@ -1,6 +1,6 @@
 import { act, waitFor, type RenderHookResult } from '@testing-library/react';
 import { expect, vi } from 'vitest';
-import { handleGatewayRequest } from '../../../api/ussd';
+import { handleGatewayRequest } from '../../../api/_src/ussd';
 import type { UssdSessionApi } from '../../src/hooks/useUssdSession';
 
 /** One request the Session_Hook sent, as decoded by the gateway. */
@@ -14,7 +14,7 @@ export type SentRequest = {
 
 /**
  * Replaces `fetch` with an in-process transport to the real API handler
- * (`handleGatewayRequest` from api/ussd.ts), which calls the real Core.
+ * (`handleGatewayRequest` from api/_src/ussd.ts), which calls the real Core.
  * Only the network hop is replaced; nothing in the API or the Core is mocked.
  */
 export function installInProcessGateway(): SentRequest[] {

@@ -33,8 +33,13 @@ jobs:
       - name: Lint (typecheck)
         run: pnpm lint
 
+      # Also bundles the Vercel function into api/_build/ussd.mjs.
       - name: Build
         run: pnpm build
+
+      # Loads api/ussd.js with plain Node ESM, as the Vercel runtime does.
+      - name: API smoke test
+        run: pnpm smoke:api
 
       # HARD GATE: `pnpm test` runs every suite in ussd-core, api and web,
       # including the property-based tests, the integration tests and the LCD

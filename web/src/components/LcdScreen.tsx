@@ -13,10 +13,13 @@ export type LcdScreenProps = {
   body: string;
   /** Dial buffer or reply buffer, shown on the extra line below the body. */
   input?: string;
+  /** Dimmed hint shown in place of the body when there is no body. */
+  hint?: string;
 };
 
-export function LcdScreen({ body, input = '' }: LcdScreenProps) {
+export function LcdScreen({ body, input = '', hint = '' }: LcdScreenProps) {
   const lines = wrap(body, LCD_COLUMNS).slice(0, LCD_LINES);
+  const showHint = body === '' && hint !== '';
 
   return (
     <div className="lcd-screen">
@@ -31,7 +34,8 @@ export function LcdScreen({ body, input = '' }: LcdScreenProps) {
         <span className="lcd-screen__time">{STATUS_TIME}</span>
       </div>
       <div className="lcd-screen__body">
-        {lines.map((line, i) => (
+        {showHint && <div className="lcd-screen__line lcd-screen__hint">{hint}</div>}
+        {!showHint && lines.map((line, i) => (
           <div key={i} className="lcd-screen__line">
             {line}
           </div>

@@ -176,13 +176,15 @@ Neither layer implements menus, routing, validation of transfers, or the 182-cha
 
 #### Acceptance Criteria
 
-1. THE LcdScreen SHALL provide a text area of 20 columns by 10 lines for the response body, plus one additional line for the reply buffer or Dial_Buffer.
-2. THE LcdScreen SHALL display any Gateway_Response body of up to 182 characters, including the `CON ` or `END ` prefix length, on a single screen without paging and without scrolling.
+1. THE LcdScreen SHALL provide a text area of 20 columns by 10 lines for the response body (computed worst case among the Core's menu-flow responses, see criteria 8-9), plus one additional line for the reply buffer or Dial_Buffer.
+2. THE LcdScreen SHALL display the body of every Gateway_Response that the Core can return for its menu flows (including invalid inputs, insufficient balance, cancellation, confirmation, every bus route, every pharmacy city, and the AI stub) on a single screen without paging and without scrolling. The LcdScreen SHALL NOT display the `CON ` or `END ` prefix.
 3. WHEN a line of the response body is longer than 20 characters, THE LcdScreen SHALL wrap that line onto following lines.
 4. THE LcdScreen SHALL preserve the line breaks present in the response body.
 5. THE LcdScreen SHALL truncate no characters of the response body.
 6. FOR ALL response bodies, THE Wrapped_Text SHALL contain no line longer than 20 characters (wrap-width invariant).
 7. FOR ALL response bodies, removing the line breaks and spaces from the Wrapped_Text SHALL produce the same string as removing the line breaks and spaces from the original body (content-preservation property).
+8. A Vitest test SHALL enumerate every Core response reachable from the menu flows by walking the menu tree with the real `handleUssd` (valid choices, invalid choices, over-deep inputs, invalid numbers and amounts, insufficient balance, cancel, confirm, every bus route, every pharmacy city), apply the same wrap function the LcdScreen uses, and assert that each Wrapped_Text has at most 20 columns and at most 10 lines.
+9. THE grid size of 20 columns by 10 lines was computed from the real Core responses (worst case: the 5-line main menu, `1. Solde\n2. Envoyer\n3. Horaires bus\n4. Pharmacies\n0. Assistant IA`, which wraps to 5 lines of at most 20 columns); the enumeration test of criterion 8 SHALL fail if a future Core change exceeds the grid.
 ### Requirement 12: PC keyboard support
 
 **User Story:** As a user, I want to use my computer keyboard, so that I can operate the phone without clicking each key.
@@ -260,6 +262,6 @@ Neither layer implements menus, routing, validation of transfers, or the 182-cha
 1. THE Simulator and THE API SHALL import `UssdRequest`, `UssdResponse`, and `handleUssd` from the Core and SHALL NOT redefine them.
 2. THE `/web` project SHALL compile with TypeScript strict mode and no type errors.
 3. THE `/api` project SHALL compile with TypeScript strict mode and no type errors.
-4. THE `pnpm test` command SHALL run the History_Builder property tests, the line-wrapping property tests, the Request_Parser tests, the API response tests, and the transfer flow integration test, in addition to the Core tests.
+4. THE `pnpm test` command SHALL run the History_Builder property tests, the line-wrapping property tests, the Request_Parser tests, the API response tests, the transfer flow integration test, and the LCD grid enumeration test, in addition to the Core tests.
 5. THE repository SHALL add no database client and no authentication library.
 6. IF any test fails, THEN THE CI pipeline SHALL block deployment.

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { wrap } from '../lib/wrap';
+import type { T9Mode } from '../t9';
 
 export const LCD_COLUMNS = 20;
 export const LCD_LINES = 10;
@@ -21,6 +22,8 @@ export type LcdScreenProps = {
   hint?: string;
   /** While true, the trailing dots of `body` scroll like on a real handset. */
   loading?: boolean;
+  /** bc / Abc while text is typed with the keypad; null otherwise. */
+  inputMode?: T9Mode | null;
 };
 
 function prefersReducedMotion(): boolean {
@@ -42,22 +45,27 @@ function useScrollingDots(active: boolean): number {
   return count;
 }
 
-export function LcdScreen({ body, input = '', hint = '', loading = false }: LcdScreenProps) {
+export function LcdScreen({ body, input = '', hint = '', loading = false, inputMode = null }: LcdScreenProps) {
   const dots = useScrollingDots(loading);
   const showHint = body === '' && hint !== '';
   // Loading: the text without its trailing dots, plus an animated, screen-reader-hidden dot run.
   const text = loading ? body.replace(/\.+$/, '') : body;
   const lines = wrap(text, LCD_COLUMNS).slice(0, LCD_LINES);
+  // Keep the end of a long entry in view: the cursor takes the last column.
+  const shownInput = input.length > LCD_COLUMNS - 1 ? input.slice(-(LCD_COLUMNS - 1)) : input;
   const lastIndex = lines.length - 1;
   return (
     // The LCD content is French; the page around it is English.
     <div className="lcd-screen" lang="fr">
       <div className="lcd-screen__status">
-        {/* Signal bars are drawn with CSS boxes, not glyphs. */}
-        <span className="lcd-screen__signal" role="img" aria-label="Signal">
-          {Array.from({ length: SIGNAL_BARS }, (_, i) => (
-            <span key={i} className={`lcd-screen__bar lcd-screen__bar--${i + 1}`} />
-          ))}
+        <span className="lcd-screen__left">
+          {/* Signal bars are drawn with CSS boxes, not glyphs. */}
+          <span className="lcd-screen__signal" role="img" aria-label="Signal">
+            {Array.from({ length: SIGNAL_BARS }, (_, i) => (
+              <span key={i} className={`lcd-screen__bar lcd-screen__bar--${i + 1}`} />
+            ))}
+          </span>
+          {inputMode !== null && <span className="lcd-screen__mode">{inputMode}</span>}
         </span>
         <span className="lcd-screen__operator">{STATUS_OPERATOR}</span>
         <span className="lcd-screen__time">{STATUS_TIME}</span>
@@ -75,7 +83,7 @@ export function LcdScreen({ body, input = '', hint = '', loading = false }: LcdS
           ))}
       </div>
       <div className="lcd-screen__input">
-        {input}
+        {shownInput}
         <span className="lcd-screen__cursor" aria-hidden="true" />
       </div>
     </div>

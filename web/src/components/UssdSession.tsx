@@ -133,6 +133,9 @@ export function UssdSession() {
   const ignoreInput = booting;
   const body = session.phase === 'idle' ? '' : session.lastBody;
   const hint = session.phase === 'idle' && session.dialBuffer === '' ? IDLE_HINT : '';
+  // Multi-tap entry is on only at the free-text prompt of *369*0#.
+  const inputMode =
+    session.phase === 'session' && session.serviceCode === AI_SERVICE_CODE ? session.t9.mode : null;
   const input =
     session.phase === 'idle'
       ? session.dialBuffer
@@ -163,7 +166,13 @@ export function UssdSession() {
             <BootScreen onDone={finishBoot} />
           </div>
         ) : (
-          <LcdScreen body={body} input={input} hint={hint} loading={session.phase === 'loading'} />
+          <LcdScreen
+            body={body}
+            input={input}
+            hint={hint}
+            loading={session.phase === 'loading'}
+            inputMode={inputMode}
+          />
         )
       }
       keypad={
@@ -172,7 +181,7 @@ export function UssdSession() {
           onKey={(t) => {
             if (ignoreInput) return;
             tone(t);
-            session.pressKey(t);
+            session.pressKeypad(t);
           }}
           onCall={() => {
             if (!ignoreInput) session.call();

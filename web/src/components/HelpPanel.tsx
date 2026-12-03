@@ -12,6 +12,9 @@ export function HelpPanel({ onRun }: HelpPanelProps) {
       <p className="help-panel__text">
         Type <code>*369#</code> on the keypad (or your keyboard), then press Call or Enter.
       </p>
+      <p className="help-panel__text">
+        In AI mode, type with the keypad like an old phone (press 2 twice = b). <code>*</code> erases, <code>#</code> switches abc/Abc.
+      </p>
       <p className="help-panel__note">USSD menus are in French, as used daily in Togo</p>
       <h3 className="help-panel__subtitle">Quick demos</h3>
       <div className="help-panel__demos">

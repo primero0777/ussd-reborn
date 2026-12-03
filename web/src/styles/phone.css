@@ -281,12 +281,23 @@ body {
 }
 
 .lcd-screen__status {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   height: var(--lcd-line-height);
   border-bottom: 1px solid var(--color-text);
   box-sizing: border-box;
+}
+
+.lcd-screen__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+}
+
+.lcd-screen__time {
+  justify-self: end;
 }
 
 .lcd-screen__signal {

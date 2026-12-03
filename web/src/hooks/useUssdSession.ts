@@ -1,6 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import type { UssdResponse } from 'ussd-core';
 import { historyBuilder } from '../lib/history-builder';
+import { T9_INITIAL_META, t9Press, type T9Meta } from '../t9';
+import type { KeyToken } from '../components/Keypad';
 
 export type SessionPhase = 'idle' | 'invalid' | 'session' | 'loading' | 'end';
 
@@ -38,6 +40,8 @@ export type SessionState = {
   lastBody: string;
   /** Exchanges of the current session, oldest first. Cleared when a new session is dialled. */
   trace: TraceEntry[];
+  /** Multi-tap state (AI free text only): capital mode and the letter being typed. */
+  t9: T9Meta;
 };
 
 export const MAIN_SERVICE_CODE = '*369#';
@@ -61,6 +65,7 @@ const INITIAL: SessionState = {
   sessionId: '',
   lastBody: '',
   trace: [],
+  t9: T9_INITIAL_META,
 };
 
 let nextTraceId = 1;
@@ -82,6 +87,8 @@ function splitPrefix(raw: string): { type: UssdResponse['type']; body: string } 
 export type UssdSessionApi = SessionState & {
   /** Digit, `*`, `#`, or (AI mode only) any single free-text character. */
   pressKey: (key: string) => void;
+  /** On-screen keypad press: multi-tap text at the AI prompt, otherwise like pressKey. */
+  pressKeypad: (key: KeyToken, now?: number) => void;
   call: () => void;
   end: () => void;
   backspace: () => void;
@@ -108,12 +115,13 @@ export function useUssdSession(): UssdSessionApi {
       replies: [],
       serviceCode: '',
       lastBody: '',
+      t9: T9_INITIAL_META,
     });
   }, [update]);
 
   const send = useCallback(
     async (serviceCode: string, sessionId: string, replies: string[]) => {
-      update({ phase: 'loading', replies, replyBuffer: '', lastBody: MSG_LOADING });
+      update({ phase: 'loading', replies, replyBuffer: '', lastBody: MSG_LOADING, t9: T9_INITIAL_META });
       const text = historyBuilder(replies);
       const startedAt = performance.now();
       const record = (response: string, status: number | null, source: TraceSource | null) => {
@@ -168,7 +176,12 @@ export function useUssdSession(): UssdSessionApi {
           return;
         case 'session': {
           const freeText = s.serviceCode === AI_SERVICE_CODE && key.length === 1;
-          if (KEYPAD_CHAR.test(key) || freeText) update({ replyBuffer: s.replyBuffer + key });
+          // Typing on the PC keyboard validates any letter still being typed on the keypad.
+          if (KEYPAD_CHAR.test(key) || freeText) {
+            // A letter typed on the PC keyboard also uses up a pending capital.
+            const mode = /\p{L}/u.test(key) ? 'abc' : s.t9.mode;
+            update({ replyBuffer: s.replyBuffer + key, t9: { mode, pending: null } });
+          }
           return;
         }
         case 'invalid':
@@ -180,6 +193,24 @@ export function useUssdSession(): UssdSessionApi {
       }
     },
     [update, toIdle],
+  );
+
+  /**
+   * A key of the on-screen keypad. At the AI free-text prompt it is multi-tap text entry;
+   * everywhere else it is the same as pressKey. 
+ow is the time of the press, in ms.
+   */
+  const pressKeypad = useCallback(
+    (key: KeyToken, now: number = performance.now()) => {
+      const s = stateRef.current;
+      if (s.phase === 'session' && s.serviceCode === AI_SERVICE_CODE) {
+        const next = t9Press({ text: s.replyBuffer, ...s.t9 }, key, now);
+        update({ replyBuffer: next.text, t9: { mode: next.mode, pending: next.pending } });
+        return;
+      }
+      pressKey(key);
+    },
+    [update, pressKey],
   );
 
   const call = useCallback(() => {
@@ -223,7 +254,10 @@ export function useUssdSession(): UssdSessionApi {
         if (s.dialBuffer !== '') update({ dialBuffer: s.dialBuffer.slice(0, -1) });
         return;
       case 'session':
-        if (s.replyBuffer !== '') update({ replyBuffer: s.replyBuffer.slice(0, -1) });
+        if (s.replyBuffer !== '') {
+          const next = t9Press({ text: s.replyBuffer, ...s.t9 }, '*', 0);
+          update({ replyBuffer: next.text, t9: { mode: next.mode, pending: null } });
+        }
         return;
       case 'invalid':
       case 'end':
@@ -241,5 +275,5 @@ export function useUssdSession(): UssdSessionApi {
 
   const getState = useCallback(() => stateRef.current, []);
 
-  return { ...view, pressKey, call, end, backspace, anyKey, getState };
+  return { ...view, pressKey, pressKeypad, call, end, backspace, anyKey, getState };
 }

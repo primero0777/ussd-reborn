@@ -166,3 +166,22 @@
     max-height: none;
   }
 }
+
+/* Desktop: leave the room to the list. */
+@media (min-width: 600px) {
+  .hood {
+    padding: 12px 16px;
+  }
+
+  .hood__title {
+    font-size: 16px;
+  }
+
+  .hood__toggle {
+    min-height: 32px;
+  }
+
+  .hood__body {
+    margin-top: 8px;
+  }
+}

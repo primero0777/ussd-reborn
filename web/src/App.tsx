@@ -14,16 +14,20 @@ export function App() {
       <header className="app__header">
         <h1 className="app__title">USSD REBORN</h1>
         <p className="app__tagline">
-          A 1990s technology, still alive in Africa, resurrected with AI
+          <span className="app__tagline-long">
+            A 1990s technology, still alive in Africa, resurrected with AI
+          </span>
+          <span className="app__tagline-short">Alive in Africa, resurrected with AI</span>
         </p>
-        <ul className="app__facts" aria-label="Key facts">
-          {FACTS.map((fact) => (
-            <li key={fact} className="app__fact">
-              {fact}
-            </li>
-          ))}
-        </ul>
       </header>
+      {/* Below the phone on small screens (CSS order), so the phone fits the visible height. */}
+      <ul className="app__facts" aria-label="Key facts">
+        {FACTS.map((fact) => (
+          <li key={fact} className="app__fact">
+            {fact}
+          </li>
+        ))}
+      </ul>
       <UssdSession />
       <footer className="app__footer">
         <p className="app__footer-text">Built with Kiro for Kiroween 2026</p>

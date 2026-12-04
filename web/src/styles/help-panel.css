@@ -83,3 +83,44 @@
     max-width: none;
   }
 }
+
+.help-panel__legend {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Desktop: the panel shares the phone's height with Under the hood, so it is compact. */
+@media (min-width: 600px) {
+  .help-panel {
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .help-panel__title {
+    margin-bottom: 6px;
+    font-size: 16px;
+  }
+
+  .help-panel__subtitle {
+    margin-top: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .help-panel__text,
+  .help-panel__note {
+    margin-bottom: 6px;
+  }
+
+  .help-panel__demos {
+    gap: 6px;
+  }
+
+  .help-panel__demo {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+}
